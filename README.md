@@ -75,8 +75,9 @@ run_appendix_analysis.py   # Ablation, sensitivity, seeds, significance, errors 
 
 tests/    # Unit, integration, and stress tests
 docs/     # Architecture, pipeline, orchestration, API, testing, design notes
-web/      # index.html (interactive demo), dashboard.html (real-engine
-          #   dashboard), experimental_rl.html (offline-RL explainer)
+web/      # index.html (interactive demo), try.html (classify an answer),
+          #   dashboard.html (real-engine dashboard), validation.html
+          #   (construct validity), experimental_rl.html (offline-RL explainer)
 ```
 
 ## Screenshots
@@ -84,6 +85,24 @@ web/      # index.html (interactive demo), dashboard.html (real-engine
 **Landing page** (`web/index.html`) — deterministic client-side simulation arena, thesis implementation stats, and student archetype cards:
 
 ![Landing page](docs/screenshots/landing_page.png)
+
+**Try It** (`web/try.html`) — pick a school level, generate a question, answer it as a
+student would, and see every feature the classifier measured with the threshold each one
+was tested against. Results are precomputed by the live classifier
+(`backend/scripts/export_try_data.py` in `ADHD-behavioral-attention-score`) and shipped as
+`web/data/try.json`, because the topic-shift feature needs a sentence-transformer that
+cannot run in the browser. The page also probes whether the model reacts to filler words.
+
+![Try It](docs/screenshots/try_it.png)
+
+Panel 3 shows every feature against the threshold it was tested on, and says so when the
+classifier disagrees with how the answer was written. Here a reply that opens on topic and
+then derails is called Focused: topic shift is computed from one embedding of the whole
+reply, so the on-topic opening pulls the score (0.509) back under the 0.55 cutoff. Latency
+crossed its threshold and was outvoted. Panel 4 re-scores the same answer with filler words
+added one at a time.
+
+![Try It — feature breakdown](docs/screenshots/try_it_explained.png)
 
 **Real engine dashboard** (`web/dashboard.html`) — every chart and number computed by the actual Python pipeline and exported as a static artifact:
 

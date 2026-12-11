@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAS Try It // Classify a Classroom Answer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['"Plus Jakarta Sans"','sans-serif'], mono: ['"JetBrains Mono"','monospace'] },
+    colors: { brand: {
+      bg:'#f8faf7', card:'#ffffff', textDark:'#1c1f1a', textMuted:'#5d645a',
+      accentGreen:'#e1f5d6', accentGreenDark:'#2c5222', border:'#e6ebe3', blueTint:'#e0eafc',
+      warn:'#a14338', warnTint:'#f7e9e7'
+    }}
+  }}
+}
+</script>
+<style>
+body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c1f1a; }
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#f0f3ee}
+::-webkit-scrollbar-thumb{background:#cbd3c6;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:#afb8aa}
+.text-underline-highlight{position:relative;z-index:1}
+.text-underline-highlight::after{content:'';position:absolute;left:0;bottom:2px;width:100%;height:8px;background:#e1f5d6;z-index:-1;border-radius:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.animate-fadeIn{animation:fadeIn .3s ease}
+.barfill{transition:width .45s cubic-bezier(.4,0,.2,1)}
+</style>
+</head>
+<body class="selection:bg-brand-accentGreen selection:text-brand-accentGreenDark min-h-screen flex flex-col antialiased">
+
+<!-- HEADER -->
+<header class="border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+  <div class="flex items-center gap-4">
+    <svg class="w-8 h-8 text-brand-textDark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4"/>
+      <circle cx="50" cy="50" r="12" fill="#2c5222" opacity="0.15"/>
+      <path d="M50 30 L50 70 M30 50 L70 50" stroke="currentColor" stroke-width="2"/>
+      <circle cx="50" cy="50" r="4" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Birla Institute of Technology, Mesra</span>
+        <span class="bg-[#eaf1ec] text-[9px] text-brand-accentGreenDark font-bold px-2 py-0.5 rounded-full border border-[#d2e2d5]">JULY 2026</span>
+      </div>
+      <h1 class="text-sm font-bold tracking-tight text-brand-textDark">
+        BAS Try It <span class="text-brand-textMuted font-normal">| Classify a Classroom Answer</span>
+      </h1>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="index.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">← SimView</a>
+    <a href="dashboard.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">Dashboard</a>
+    <a href="validation.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">Validation</a>
+    <span class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-semibold px-3 py-1.5 rounded-full border border-[#cbdcb5] flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-[#2c5222]"></span>
+      Real Engine Output
+    </span>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8 space-y-8">
+
+  <!-- HERO -->
+  <section class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-accentGreen text-brand-accentGreenDark text-xs font-bold rounded-full border border-[#cbdcb5]">
+      🎓 Interactive demonstration
+    </span>
+    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-brand-textDark leading-tight mt-4 mb-3">
+      Answer as the student. <span class="text-underline-highlight">See what the classifier saw.</span>
+    </h2>
+    <p class="text-sm md:text-base text-brand-textMuted leading-relaxed max-w-3xl">
+      Pick a school level, generate a question, then answer it the way a student might. The third
+      panel shows every feature the classifier measured and exactly which one crossed a threshold —
+      the interpretability claim made visible rather than asserted.
+    </p>
+    <p id="meta-line" class="text-[11px] font-mono text-brand-textMuted mt-4 pt-4 border-t border-brand-border">loading…</p>
+  </section>
+
+  <!-- 1 · LEVEL -->
+  <section class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-7 h-7 shrink-0 rounded-full bg-brand-accentGreenDark text-white text-xs font-bold inline-flex items-center justify-center leading-none">1</span>
+      <h3 class="text-lg font-bold tracking-tight text-brand-textDark">Choose a level</h3>
+    </div>
+    <div id="bands" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5"></div>
+    <button id="gen-btn" onclick="generate()"
+            class="bg-brand-textDark text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-brand-textMuted transition disabled:opacity-40">
+      Generate a question
+    </button>
+    <p class="text-[11px] text-brand-textMuted leading-relaxed mt-4 border-l-2 border-brand-border pl-3 max-w-3xl">
+      The level decides which question is asked and at what Bloom level. It is a question-generation
+      feature, not a finding: nothing here claims the classifier behaves differently by age, because
+      no data from real children exists in this project.
+    </p>
+  </section>
+
+  <!-- 2 · ANSWER -->
+  <section id="sec-answer" class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-7 h-7 shrink-0 rounded-full bg-brand-accentGreenDark text-white text-xs font-bold inline-flex items-center justify-center leading-none">2</span>
+      <h3 class="text-lg font-bold tracking-tight text-brand-textDark">Answer as the student</h3>
+    </div>
+    <div id="question-box" class="bg-brand-bg border border-brand-border rounded-2xl p-5 mb-5"></div>
+    <div id="options" class="space-y-3"></div>
+    <p class="text-[11px] text-brand-textMuted mt-4">
+      Each option carries its own response time, because timing is one of the classifier's inputs.
+      Options are shuffled, so position gives nothing away.
+    </p>
+  </section>
+
+  <!-- 3 · WHY -->
+  <section id="sec-why" class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-7 h-7 shrink-0 rounded-full bg-brand-accentGreenDark text-white text-xs font-bold inline-flex items-center justify-center leading-none">3</span>
+      <h3 class="text-lg font-bold tracking-tight text-brand-textDark">Why it decided that</h3>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7">
+        <p class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted mb-3">Every feature measured</p>
+        <div id="bars"></div>
+        <p class="text-[11px] text-brand-textMuted mt-4 pt-3 border-t border-brand-border leading-relaxed">
+          The thin vertical line is the classifier's threshold. Bars in red crossed it — those are the
+          features that decided the label. Sentiment is computed but the rules never read it.
+        </p>
+      </div>
+      <div class="lg:col-span-5 space-y-4">
+        <div id="verdict" class="bg-brand-bg border border-brand-border rounded-2xl p-5 text-center"></div>
+        <div id="mismatch"></div>
+        <div id="teacher" class="bg-brand-bg border border-brand-border rounded-2xl p-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · FILLER PROBE -->
+  <section id="sec-sweep" class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-7 h-7 shrink-0 rounded-full border border-brand-border text-brand-textMuted text-xs font-bold inline-flex items-center justify-center leading-none">4</span>
+      <h3 class="text-lg font-bold tracking-tight text-brand-textDark">Does it notice filler words?</h3>
+    </div>
+    <p class="text-sm text-brand-textMuted mb-5 max-w-3xl leading-relaxed">
+      The same answer, with &ldquo;um&rdquo;, &ldquo;uh&rdquo;, &ldquo;like&rdquo; added one at a time
+      and re-scored at every step. Everything else is held constant, so whatever moves is the model
+      reacting to disfluency alone.
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead>
+          <tr class="text-left border-b border-brand-border">
+            <th class="pb-2 text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Fillers</th>
+            <th class="pb-2 text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Classified</th>
+            <th class="pb-2 text-[10px] font-bold tracking-wider uppercase text-brand-textMuted text-right">Engagement</th>
+            <th class="pb-2 text-[10px] font-bold tracking-wider uppercase text-brand-textMuted text-right">Completeness</th>
+            <th class="pb-2 text-[10px] font-bold tracking-wider uppercase text-brand-textMuted text-right">Repetition</th>
+          </tr>
+        </thead>
+        <tbody id="sweep-body"></tbody>
+      </table>
+    </div>
+    <div class="mt-5 pt-4 border-t border-brand-border">
+      <p id="sweep-finding" class="text-sm text-brand-textDark leading-relaxed mb-2"></p>
+      <p class="text-[11px] text-brand-textMuted">
+        A probe of the model's own sensitivity to disfluency, on one fixed answer. Not collected from
+        children and not evidence about any group.
+      </p>
+    </div>
+    <details class="mt-4">
+      <summary class="text-[12px] text-brand-textMuted cursor-pointer">Show the text at each step</summary>
+      <div id="sweep-texts" class="mt-2 space-y-1.5"></div>
+    </details>
+  </section>
+
+</main>
+
+<footer class="border-t border-brand-border bg-white py-6 px-8 text-center text-xs text-brand-textMuted mt-12">
+  <p>Birla Institute of Technology, Mesra © 2026 · B.Tech CSE · Summer Project 2026 / Minor Project 2026 / Major Project 2027.</p>
+  <p class="mt-1 font-mono text-[10px] leading-relaxed">
+    Synthetic demo only — not a diagnostic tool. Source:
+    <a class="underline text-brand-textDark" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">github.com/saminadamn/behavioral-attention-score</a>
+  </p>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------------
+ * Results on this page are not computed in the browser. The classifier depends
+ * on a sentence-transformer, and approximating that in JavaScript would score a
+ * correctly reworded answer as a total topic change, making every number wrong.
+ * Instead data/try.json holds real output from the live engine, regenerated by
+ * backend/scripts/export_try_data.py in ADHD-behavioral-attention-score.
+ * ------------------------------------------------------------------------- */
+
+let DATA = null, band = 'middle', question = null, option = null;
+
+const STATE_COLOR = { Focused:'#2c5222', Distracted:'#a3772c', Impulsive:'#a14338' };
+const TIER_COLOR  = { SUSTAIN:'#2c5222', ENCOURAGE:'#3b6ea5', SIMPLIFY:'#a3772c', BREAK:'#a14338' };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function init(){
+  const res = await fetch('data/try.json');
+  if(!res.ok){
+    document.getElementById('meta-line').innerText =
+      'data/try.json missing — regenerate with backend/scripts/export_try_data.py';
+    document.getElementById('gen-btn').disabled = true;
+    return;
+  }
+  DATA = await res.json();
+  const m = DATA.meta;
+  document.getElementById('meta-line').innerText =
+    `Real engine output · ${m.engine} @ ${m.engine_commit} · encoder ${m.embedding_model} · generated ${m.generated}`;
+  renderBands();
+}
+
+function renderBands(){
+  document.getElementById('bands').innerHTML = DATA.bands.map((b) => `
+    <button onclick="pickBand('${b.key}')" data-band="${b.key}"
+      class="band-card text-left bg-brand-bg border rounded-2xl p-4 transition hover:shadow-sm ${
+        b.key===band ? 'border-brand-accentGreenDark ring-1 ring-brand-accentGreenDark' : 'border-brand-border'}">
+      <div class="font-bold text-brand-textDark text-sm">${esc(b.label)}</div>
+      <div class="text-[10px] text-brand-textMuted mt-0.5">${esc(b.detail)}</div>
+      <span class="inline-block mt-2 bg-brand-accentGreen text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">${esc(b.bloom)}</span>
+      <p class="text-[11px] text-brand-textMuted mt-2 leading-relaxed">${esc(b.note)}</p>
+    </button>`).join('');
+}
+
+function pickBand(k){ band = k; renderBands(); generate(); }
+
+function generate(){
+  const pool = DATA.questions.filter((q) => q.band === band);
+  const fresh = pool.filter((q) => !question || q.prompt !== question.prompt);
+  question = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length ? fresh.length : pool.length))];
+  option = null;
+  document.getElementById('gen-btn').innerText = 'Generate another question';
+  document.getElementById('sec-why').classList.add('hidden');
+  document.getElementById('sec-sweep').classList.add('hidden');
+
+  const bandInfo = DATA.bands.find((b) => b.key === question.band);
+  document.getElementById('question-box').innerHTML = `
+    <div class="flex items-center gap-2 flex-wrap mb-3">
+      ${[bandInfo.label, question.subject].map((t) =>
+        `<span class="bg-white border border-brand-border text-brand-textMuted text-[10px] font-semibold px-2 py-0.5 rounded-full">${esc(t)}</span>`).join('')}
+      <span class="bg-brand-blueTint text-[#1e3a8a] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#c7d9f5]">Bloom: ${esc(question.bloom)}</span>
+    </div>
+    <p class="text-lg text-brand-textDark leading-snug font-medium">${esc(question.prompt)}</p>`;
+
+  // Shuffle so position never gives the answer away.
+  const opts = question.options.map((o, i) => ({ o, i }));
+  for(let i = opts.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  document.getElementById('options').innerHTML = opts.map(({o, i}, pos) => `
+    <button onclick="choose(${i})" data-opt="${i}"
+      class="opt-card w-full text-left bg-white border border-brand-border rounded-2xl p-4 transition hover:shadow-sm flex items-start gap-3">
+      <span class="font-mono text-xs text-brand-textMuted mt-0.5 shrink-0">${String.fromCharCode(65 + pos)}</span>
+      <span class="text-sm text-brand-textDark flex-1">${esc(o.text)}</span>
+      <span class="font-mono text-[11px] text-brand-textMuted shrink-0 mt-0.5">${o.latency.toFixed(1)}s</span>
+    </button>`).join('');
+
+  document.getElementById('sec-answer').classList.remove('hidden');
+  document.getElementById('sec-answer').classList.add('animate-fadeIn');
+}
+
+function choose(i){
+  option = question.options[i];
+  document.querySelectorAll('.opt-card').forEach((el) => {
+    const on = Number(el.dataset.opt) === i;
+    el.classList.toggle('border-brand-accentGreenDark', on);
+    el.classList.toggle('ring-1', on);
+    el.classList.toggle('ring-brand-accentGreenDark', on);
+    el.classList.toggle('border-brand-border', !on);
+  });
+  renderBars(); renderVerdict(); renderSweep();
+  document.getElementById('sec-why').classList.remove('hidden');
+  document.getElementById('sec-sweep').classList.remove('hidden');
+  document.getElementById('sec-why').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function renderBars(){
+  document.getElementById('bars').innerHTML = option.bars.map((b) => {
+    const signed = b.key === 'sentiment';
+    const pos = signed ? (b.value + 1) / 2 : Math.max(0, Math.min(1, b.value));
+    const color = b.crossed ? '#a14338' : '#2c5222';
+    return `
+      <div class="py-2">
+        <div class="flex items-baseline justify-between gap-3 mb-1.5">
+          <span class="text-sm ${b.crossed ? 'font-bold text-brand-warn' : 'text-brand-textDark'}">${esc(b.label)}</span>
+          <span class="font-mono text-sm tabular-nums" style="color:${color}">${b.value.toFixed(signed ? 2 : 3)}</span>
+        </div>
+        <div class="relative h-2 rounded-full bg-[#eef1ec]">
+          <div class="barfill absolute inset-y-0 left-0 rounded-full" style="width:${pos*100}%;background:${color}"></div>
+          ${b.threshold !== null ? `<div class="absolute -top-1 -bottom-1 w-px bg-[#9aa396]" style="left:${b.threshold*100}%"></div>` : ''}
+        </div>
+        <div class="flex items-baseline justify-between gap-3 mt-1">
+          <span class="text-[11px] text-brand-textMuted">${esc(b.hint)}</span>
+          ${b.rule ? `<span class="text-[11px] font-mono whitespace-nowrap ${b.crossed ? 'text-brand-warn font-bold' : 'text-brand-textMuted'}">${b.threshold} ${esc(b.rule)}</span>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderVerdict(){
+  const c = STATE_COLOR[option.attention_state] || '#1c1f1a';
+  document.getElementById('verdict').innerHTML = `
+    <p class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted mb-2">Classified as</p>
+    <p class="text-3xl font-extrabold mb-2" style="color:${c}">${esc(option.attention_state)}</p>
+    <span class="inline-block text-xs font-bold px-3 py-1 rounded-full border"
+          style="color:${c};border-color:${c}40;background:${c}14">${Math.round(option.confidence*100)}% confidence</span>
+    <div class="grid grid-cols-2 gap-2 mt-4">
+      <div class="bg-white rounded-xl py-2 border border-brand-border">
+        <div class="font-mono font-bold text-brand-textDark">${option.reward > 0 ? '+' : ''}${option.reward}</div>
+        <div class="text-[10px] text-brand-textMuted">reward</div>
+      </div>
+      <div class="bg-white rounded-xl py-2 border border-brand-border">
+        <div class="font-mono font-bold" style="color:${TIER_COLOR[option.tier]||'#1c1f1a'}">${esc(option.tier)}</div>
+        <div class="text-[10px] text-brand-textMuted">tier</div>
+      </div>
+    </div>`;
+  renderMismatch();
+  document.getElementById('teacher').innerHTML = `
+    <p class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted mb-2">What the teacher would see</p>
+    <p class="text-sm text-brand-textDark mb-2">${esc(option.intervention)}</p>
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">${esc(option.rationale)}</p>`;
+}
+
+
+/* What each option was written to represent. When the classifier disagrees,
+   the page says so. A demo that quietly hides its own misses is worth less
+   than one that can point at them and explain the mechanism. */
+const EXPECTED = { on_task:'Focused', drifting:'Distracted', rushed:'Impulsive' };
+
+function renderMismatch(){
+  const box = document.getElementById('mismatch');
+  const want = EXPECTED[option.kind];
+  if(!want || want === option.attention_state){ box.innerHTML = ''; return; }
+
+  const shift = option.bars.find((b) => b.key === 'topic_shift_score');
+  const crossed = option.bars.filter((b) => b.crossed);
+  const fired = crossed.length
+    ? `${crossed.map((b) => `${b.label} (${b.value.toFixed(3)})`).join(' and ')} did cross a threshold, but ${crossed.length > 1 ? 'they were' : 'it was'} outvoted.`
+    : 'No feature crossed its threshold.';
+
+  const pooling = (option.kind === 'drifting' && shift && !shift.crossed)
+    ? ` Topic shift comes from a single embedding of the whole reply, so an answer that opens on topic and derails later still sits close to the question — here ${shift.value.toFixed(3)}, under the ${shift.threshold} cutoff. The drift is averaged away.`
+    : '';
+
+  box.innerHTML = `
+    <div class="bg-[#fdf6e8] border border-[#e8d9b5] rounded-2xl p-4">
+      <p class="text-[10px] font-bold tracking-wider uppercase text-[#8a6d1f] mb-1.5">The model missed this one</p>
+      <p class="text-[12px] text-brand-textDark leading-relaxed">
+        This answer was written as a <strong>${esc(option.kind.replace('_',' '))}</strong> reply, so
+        ${esc(want)} was expected — the classifier returned <strong>${esc(option.attention_state)}</strong>.
+        ${esc(fired)}${esc(pooling)}
+      </p>
+    </div>`;
+}
+
+function renderSweep(){
+  const steps = option.sweep;
+  document.getElementById('sweep-body').innerHTML = steps.map((s) => {
+    const c = STATE_COLOR[s.attention_state] || '#1c1f1a';
+    return `<tr class="border-b border-brand-border/60">
+      <td class="py-2 font-mono">${s.n_fillers}</td>
+      <td class="py-2"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border"
+          style="color:${c};border-color:${c}40;background:${c}14">${esc(s.attention_state)}</span></td>
+      <td class="py-2 text-right font-mono tabular-nums">${s.engagement_score.toFixed(3)}</td>
+      <td class="py-2 text-right font-mono tabular-nums">${s.completeness_score.toFixed(3)}</td>
+      <td class="py-2 text-right font-mono tabular-nums">${s.repetition_score.toFixed(3)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('sweep-texts').innerHTML = steps.map((s) =>
+    `<p class="text-[11px] font-mono text-brand-textMuted"><span class="text-[#9aa396]">${s.n_fillers}·</span> ${esc(s.text)}</p>`).join('');
+  document.getElementById('sweep-finding').innerHTML = `<strong>Finding:</strong> ${esc(describeSweep(steps))}`;
+}
+
+/* Derived from the numbers rather than written in advance: the direction of
+   drift depends on the answer. A short reply loses completeness when a filler
+   displaces its final punctuation; a long one gains engagement from the words. */
+function describeSweep(steps){
+  if(steps.length < 2) return 'Not enough steps to compare.';
+  const first = steps[0], last = steps[steps.length-1];
+  const changed = steps.find((s) => s.attention_state !== first.attention_state);
+  const move = (a, b, name) => {
+    const d = b - a;
+    if(Math.abs(d) < 0.005) return `${name} did not move`;
+    return `${name} ${d > 0 ? 'rose' : 'fell'} from ${a.toFixed(3)} to ${b.toFixed(3)}`;
+  };
+  const label = changed
+    ? `the label changes from ${first.attention_state} to ${changed.attention_state} at ${changed.n_fillers} filler${changed.n_fillers === 1 ? '' : 's'}`
+    : `the label never changes — it stays ${first.attention_state} throughout`;
+  return `${label}. Across the sweep, ${move(first.engagement_score, last.engagement_score, 'engagement')} and `
+       + `${move(first.completeness_score, last.completeness_score, 'completeness')}. No feature looks for `
+       + `disfluency, so any movement here is a side effect of extra words and shifted punctuation, not `
+       + `the model recognising hesitation.`;
+}
+
+init();
+</script>
+</body>
+</html>
