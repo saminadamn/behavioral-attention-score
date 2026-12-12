@@ -447,7 +447,7 @@ async function onSeedChange(){
   const seed = document.getElementById('config-seed').value;
   document.getElementById('val-seed').innerText = seed;
   rng = mulberry32(parseInt(seed,10));
-  const payload = JSON.stringify({seed:parseInt(seed,10), archetype:activeArchetype.id, demo:"bas-simview-v1"});
+  const payload = JSON.stringify({seed:parseInt(seed,10), archetype:activeArchetype.id, demo:"bas-demo-v1"});
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
   const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   document.getElementById('fingerprint-tag').innerText = "sha256-" + hex.slice(0,8) + "…" + hex.slice(-4);
