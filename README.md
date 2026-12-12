@@ -104,6 +104,22 @@ added one at a time.
 
 ![Try It — feature breakdown](docs/screenshots/try_it_explained.png)
 
+**Speak the answer** (step 5) sends a clip to Saaras v4 through the FastAPI backend,
+which holds the Sarvam key — a static page cannot. The reply is transcribed with fillers
+kept (`verbatim`) and separately translated to English, so a Hindi answer runs through the
+existing English-only encoder unchanged. Point the page at a deployed backend with
+`?api=<url>`; without one, step 5 says the backend is offline and the rest of the page
+still works. The three sample clips in `web/audio/` are synthesised with Sarvam TTS, not
+recordings of children.
+
+The screenshot shows why the disfluency work matters: the clip has a disfluency rate of
+0.188 and double the pause ratio of the fluent version, and the classifier still returns
+Focused at 93% — the same label it gives the clean answer. Those two measures are reported
+but deliberately not scored, because no threshold for them has been validated on real
+classroom audio.
+
+![Try It — spoken answer](docs/screenshots/try_it_speech.png)
+
 **Real engine dashboard** (`web/dashboard.html`) — every chart and number computed by the actual Python pipeline and exported as a static artifact:
 
 ![Real engine dashboard](docs/screenshots/dashboard.png)

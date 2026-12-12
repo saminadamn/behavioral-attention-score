@@ -240,6 +240,61 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
     </div>
   </section>
 
+  <!-- STEP 5 -->
+  <section class="bg-panel border-2 border-line">
+    <div class="flex items-stretch bg-navy">
+      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">5</div>
+      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">SPEAK THE ANSWER &middot; HINDI OR ENGLISH</h2>
+    </div>
+    <div class="p-4">
+      <div id="sp-status" class="mb-4 text-[14px]"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <div>
+            <p class="text-[13px] font-bold text-muted mb-2">USE A SAMPLE CLIP</p>
+            <div class="space-y-2">
+              <button onclick="speakSample('hi_answer.wav','hi')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
+                <span class="bg-india text-white text-[11px] font-bold px-2 py-0.5">हिंदी</span>
+                <span class="text-[14px] flex-1">Hindi answer about plants</span>
+              </button>
+              <button onclick="speakSample('en_clean.wav','en')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
+                <span class="bg-navy text-white text-[11px] font-bold px-2 py-0.5">EN</span>
+                <span class="text-[14px] flex-1">Fluent English answer</span>
+              </button>
+              <button onclick="speakSample('en_fillers.wav','en')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
+                <span class="bg-alert text-white text-[11px] font-bold px-2 py-0.5">UM</span>
+                <span class="text-[14px] flex-1">Same answer, full of fillers</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-line pt-3">
+            <p class="text-[13px] font-bold text-muted mb-2">OR USE YOUR OWN VOICE</p>
+            <div class="flex flex-wrap gap-2 items-center">
+              <button id="rec-btn" onclick="toggleRec()" class="bg-alert text-white font-bold text-[14px] px-4 py-2.5 hover:opacity-90">● RECORD</button>
+              <label class="border-2 border-line px-4 py-2.5 text-[14px] font-semibold cursor-pointer hover:border-navy">
+                UPLOAD
+                <input type="file" accept="audio/*" class="hidden" onchange="speakFile(this.files[0])">
+              </label>
+            </div>
+          </div>
+
+          <div class="border-t border-line pt-3">
+            <label class="text-[13px] font-bold text-muted block mb-1">SECONDS WAITED BEFORE ANSWERING</label>
+            <input id="sp-wait" type="number" min="0" step="0.5" value="7"
+                   class="border-2 border-line px-3 py-2 w-32 font-mono text-[15px]">
+            <p class="text-[12.5px] text-muted mt-1.5">Measured by the teacher. Silence inside the clip is added to it.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div id="sp-result" class="text-[14px] text-muted">Pick a clip to see the result.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="bg-navyDark text-white mt-8">
@@ -507,6 +562,138 @@ function sweepChart(steps){
     <text x="${(W+P.l)/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="#4A5A6E">number of filler words added</text>
   </svg>`;
 }
+
+/* ── Speech panel ────────────────────────────────────────────────────────────
+ * Calls the FastAPI backend, which holds the Sarvam key. A static page cannot
+ * hold a secret, so nothing here works without that backend running. Override
+ * the address with ?api=https://your-backend when it is deployed.
+ * ------------------------------------------------------------------------- */
+const API = new URLSearchParams(location.search).get('api')
+          || 'http://localhost:8000';
+let mediaRec = null, chunks = [];
+
+async function speechStatus(){
+  const box = document.getElementById('sp-status');
+  try {
+    const r = await fetch(API + '/api/speech/status', { signal: AbortSignal.timeout(4000) });
+    const d = await r.json();
+    if(d.configured){
+      box.innerHTML = `<span class="bg-india text-white font-bold px-2.5 py-1 text-[12.5px]">READY</span>
+        <span class="ml-2">Backend connected &middot; <strong>${esc(d.model)}</strong> &middot; clips up to ${d.max_seconds}s</span>`;
+    } else {
+      box.innerHTML = `<span class="bg-warn text-white font-bold px-2.5 py-1 text-[12.5px]">NO KEY</span>
+        <span class="ml-2">${esc(d.note)}</span>`;
+    }
+  } catch(e) {
+    box.innerHTML = `<span class="bg-warn text-white font-bold px-2.5 py-1 text-[12.5px]">BACKEND OFFLINE</span>
+      <span class="ml-2">Start the API, or append <code class="font-mono">?api=&lt;url&gt;</code> to this page.</span>`;
+  }
+}
+
+function speakSample(name){
+  fetch('audio/' + name)
+    .then((r) => r.blob())
+    .then((b) => sendAudio(new File([b], name, { type:'audio/wav' })))
+    .catch(() => spError('Could not load the sample clip.'));
+}
+
+function speakFile(f){ if(f) sendAudio(f); }
+
+async function toggleRec(){
+  const btn = document.getElementById('rec-btn');
+  if(mediaRec && mediaRec.state === 'recording'){
+    mediaRec.stop();
+    btn.textContent = '● RECORD'; btn.classList.remove('animate-pulse');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    chunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = (e) => chunks.push(e.data);
+    mediaRec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      sendAudio(new File(chunks, 'recording.webm', { type:'audio/webm' }));
+    };
+    mediaRec.start();
+    btn.textContent = '■ STOP'; btn.classList.add('animate-pulse');
+  } catch(e){
+    spError('Microphone unavailable: ' + e.message + '. Use a sample clip or upload a file.');
+  }
+}
+
+function spError(msg){
+  document.getElementById('sp-result').innerHTML =
+    `<div class="border-2 border-alert"><div class="bg-alert text-white text-[12.5px] font-bold px-3 py-1">ERROR</div>
+     <p class="p-3 text-[14px]">${esc(msg)}</p></div>`;
+}
+
+async function sendAudio(file){
+  const prompt = question ? question.prompt : 'Explain what happens during photosynthesis.';
+  document.getElementById('sp-result').innerHTML =
+    '<p class="text-[14px] text-muted">Transcribing and scoring…</p>';
+
+  const fd = new FormData();
+  fd.append('audio', file);
+  fd.append('teacher_prompt', prompt);
+  fd.append('wait_seconds', document.getElementById('sp-wait').value || '0');
+
+  let d;
+  try {
+    const r = await fetch(API + '/api/speech/analyze', { method:'POST', body: fd });
+    d = await r.json();
+    if(!r.ok){ spError(d.detail || ('HTTP ' + r.status)); return; }
+  } catch(e){ spError('Could not reach the backend: ' + e.message); return; }
+
+  const st = sc(d.attention_state);
+  const tile = (v, label, strong) => `
+    <div class="border border-line p-2 text-center bg-white">
+      <div class="font-mono text-[19px] font-bold ${strong ? 'text-alert' : 'text-navy'}">${v}</div>
+      <div class="text-[11.5px] font-bold text-muted">${label}</div>
+    </div>`;
+
+  document.getElementById('sp-result').innerHTML = `
+    <div class="border-2 border-line">
+      <div class="bg-navy text-white text-[12.5px] font-bold px-3 py-1 flex justify-between">
+        <span>WHAT THE SYSTEM HEARD</span>
+        <span class="font-mono">${esc(d.language_code || '?')}</span>
+      </div>
+      <div class="p-3 space-y-2 bg-wash">
+        <p class="text-[15px]">${esc(d.transcript_verbatim)}</p>
+        <p class="text-[14px] text-muted border-t border-line pt-2">
+          <strong class="text-ink">English:</strong> ${esc(d.transcript_english)}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-2 mt-3">
+      ${tile(d.disfluency_score.toFixed(3), 'DISFLUENCY', d.disfluency_score > 0.05)}
+      ${tile(d.timing.pause_ratio.toFixed(3), 'PAUSE RATIO', d.timing.pause_ratio > 0.15)}
+      ${tile(d.timing.words_per_second.toFixed(2), 'WORDS / SEC', false)}
+      ${tile(d.response_latency != null ? d.response_latency.toFixed(1) + 's' : '—', 'LATENCY USED', false)}
+    </div>
+
+    ${d.attention_state ? `
+    <div class="border-2 mt-3" style="border-color:${st.c}">
+      <div class="text-white text-[12.5px] font-bold px-3 py-1" style="background:${st.c}">CLASSIFIED AS</div>
+      <div class="p-3 flex items-center justify-between gap-4" style="background:${st.bg}">
+        <p class="text-[30px] font-extrabold leading-none" style="color:${st.c}">${esc(d.attention_state)}</p>
+        <div class="text-right">
+          <div class="font-mono text-[16px] font-bold">${Math.round(d.confidence*100)}%</div>
+          <div class="text-[11.5px] font-bold text-muted">CONFIDENCE</div>
+        </div>
+        <div class="text-right">
+          <div class="font-mono text-[16px] font-bold text-navy">${esc(d.tier || '')}</div>
+          <div class="text-[11.5px] font-bold text-muted">TIER</div>
+        </div>
+      </div>
+    </div>` : ''}
+
+    <div class="border-l-[6px] border-saffron bg-[#FFF4E0] p-3 mt-3 text-[13.5px]">
+      ${esc(d.classifier_note)}
+    </div>`;
+}
+
+speechStatus();
 
 init();
 </script>
