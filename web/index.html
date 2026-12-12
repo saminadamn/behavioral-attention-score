@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAS SimView // Multi-Agent Attention Pipeline</title>
+<title>BAS Simulation // Multi-Agent Attention Pipeline</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: { extend: {
@@ -18,7 +19,7 @@ tailwind.config = {
 }
 </script>
 <style>
-body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c1f1a; }
+body { background:#EEF2F7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c1f1a; }
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:#f0f3ee}
 ::-webkit-scrollbar-thumb{background:#cbd3c6;border-radius:10px}
@@ -27,46 +28,53 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
 .text-underline-highlight::after{content:'';position:absolute;left:0;bottom:2px;width:100%;height:8px;background:#e1f5d6;z-index:-1;border-radius:2px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .animate-fadeIn{animation:fadeIn .3s ease}
+
+.gov{font-family:'Noto Sans',sans-serif}
+.gov-deva{font-family:'Noto Sans Devanagari',sans-serif}
+.tricolour{height:5px;background:linear-gradient(to right,#FF9933 0 33.33%,#FFFFFF 33.33% 66.66%,#138808 66.66% 100%)}
 </style>
 </head>
 <body class="selection:bg-brand-accentGreen selection:text-brand-accentGreenDark min-h-screen flex flex-col antialiased">
 
 <!-- HEADER -->
-<header class="border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
-  <div class="flex items-center gap-4">
-    <svg class="w-8 h-8 text-brand-textDark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4"/>
-      <path d="M50 20 L75 40 L75 70 L50 90 L25 70 L25 40 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="50" cy="50" r="12" fill="#2c5222" opacity="0.15"/>
-      <path d="M50 30 L50 70 M30 50 L70 50" stroke="currentColor" stroke-width="2"/>
-      <circle cx="50" cy="50" r="4" fill="currentColor"/>
-    </svg>
-    <div>
-      <div class="flex items-center gap-2">
-        <span class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Birla Institute of Technology, Mesra</span>
-        <span class="bg-[#eaf1ec] text-[9px] text-brand-accentGreenDark font-bold px-2 py-0.5 rounded-full border border-[#d2e2d5]">JULY 2026</span>
-      </div>
-      <h1 class="text-sm font-bold tracking-tight text-brand-textDark">
-        BAS SimView <span class="text-brand-textMuted font-normal">| Multi-Agent Attention Pipeline</span>
-      </h1>
+<header class="gov">
+  <div class="bg-[#06214A] text-white text-[13px]">
+    <div class="max-w-[1180px] mx-auto px-4 py-1.5 flex justify-between items-center gap-3">
+      <span class="font-semibold">Birla Institute of Technology, Mesra &middot; Department of Computer Science</span>
+      <span class="hidden md:inline text-[#DCE5EF]">B.Tech Research Project &middot; 2026&ndash;2027</span>
     </div>
   </div>
-  <div class="flex items-center gap-4">
-    <span class="text-xs text-brand-textMuted hidden md:inline">Research Author: <strong class="text-brand-textDark font-semibold">Samina Parveen</strong> (BTECH/10007/23)</span>
-    <a href="dashboard.html" class="bg-brand-textDark text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-textMuted transition">
-      Real Engine Dashboard →
-    </a>
-    <a href="experimental_rl.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">
-      Experimental RL
-    </a>
-    <a href="validation.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">
-      Validation
-    </a>
-    <span class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-semibold px-3 py-1.5 rounded-full border border-[#cbdcb5] flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-[#2c5222] animate-ping"></span>
-      Deterministic Demo
-    </span>
+  <div class="tricolour"></div>
+
+  <div class="bg-white border-b-2 border-[#C2CDDB]">
+    <div class="max-w-[1180px] mx-auto px-4 py-4 flex items-center gap-4">
+      <svg class="w-14 h-14 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#09306B"/>
+        <circle cx="50" cy="50" r="34" stroke="#FF9933" stroke-width="3"/>
+        <circle cx="50" cy="50" r="9" fill="#FF9933"/>
+        <path d="M50 16 L50 84 M16 50 L84 50" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M26 26 L74 74 M74 26 L26 74" stroke="#FFFFFF" stroke-width="1.5" opacity=".65"/>
+      </svg>
+      <div class="flex-1 min-w-0">
+        <h1 class="text-[26px] md:text-[32px] font-extrabold leading-tight text-[#09306B]">Behavioral Attention Score</h1>
+        <p lang="hi" class="gov-deva text-[15px] md:text-[20px] font-semibold text-[#16202E] leading-tight">व्यवहार आधारित ध्यान स्कोर</p>
+      </div>
+      <div class="hidden lg:block text-right">
+        <div class="inline-block bg-[#138808] text-white text-[13px] font-bold px-3 py-1.5 rounded-full">DETERMINISTIC DEMO</div>
+        <p class="text-[12px] text-[#4A5A6E] mt-1.5">Samina Parveen &middot; BTECH/10007/23</p>
+      </div>
+    </div>
   </div>
+
+  <nav class="bg-[#09306B]">
+    <div class="max-w-[1180px] mx-auto px-4 flex flex-wrap text-[14px] font-semibold">
+      <span class="px-4 py-2.5 bg-[#FF9933] text-[#06214A] font-bold rounded-t-xl">Simulation</span>
+      <a href="dashboard.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Dashboard</a>
+      <a href="validation.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Validation</a>
+      <a href="experimental_rl.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Experimental RL</a>
+      <a href="try.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Try It</a>
+    </div>
+  </nav>
 </header>
 
 <main class="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8 space-y-8">
@@ -75,7 +83,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
   <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm">
     <div class="lg:col-span-7 space-y-5">
       <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-accentGreen text-brand-accentGreenDark text-xs font-bold rounded-full border border-[#cbdcb5]">
-        💡 Summer Research Thesis Prototype
+        💡 Summer Project 2026 / Minor Project 2026 / Major Project 2027
       </span>
       <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-brand-textDark leading-tight">
         Enabling exceptional <span class="text-underline-highlight">adaptive ADHD support</span> at every student touchpoint.
@@ -106,25 +114,25 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
         <div class="bg-white p-4 rounded-xl border border-brand-border">
           <span class="text-xs text-brand-textMuted block">Pytest Inventory</span>
           <span class="text-2xl font-bold text-brand-textDark font-mono">480</span>
-          <span class="text-[10px] text-brand-accentGreenDark block font-medium">✓ Tests Passing (offline RL + appendix analysis)</span>
+          <span class="text-[12px] text-brand-accentGreenDark block font-medium">✓ Tests Passing (offline RL + appendix analysis)</span>
         </div>
         <div class="bg-white p-4 rounded-xl border border-brand-border">
           <span class="text-xs text-brand-textMuted block">Classifier Accuracy</span>
           <span class="text-2xl font-bold text-brand-textDark font-mono">N/A</span>
-          <span class="text-[10px] text-brand-textMuted block italic">No published benchmark</span>
+          <span class="text-[12px] text-brand-textMuted block italic">No published benchmark</span>
         </div>
         <div class="bg-white p-4 rounded-xl border border-brand-border">
           <span class="text-xs text-brand-textMuted block">Student Archetypes</span>
           <span class="text-2xl font-bold text-brand-textDark font-mono">5</span>
-          <span class="text-[10px] text-brand-accentGreenDark block font-medium">✓ Factory-registered</span>
+          <span class="text-[12px] text-brand-accentGreenDark block font-medium">✓ Factory-registered</span>
         </div>
         <div class="bg-white p-4 rounded-xl border border-brand-border">
           <span class="text-xs text-brand-textMuted block">Intervention Policies</span>
           <span class="text-2xl font-bold text-brand-textDark font-mono">8</span>
-          <span class="text-[10px] text-brand-accentGreenDark block font-medium">✓ Rule-based, not RL</span>
+          <span class="text-[12px] text-brand-accentGreenDark block font-medium">✓ Rule-based, not RL</span>
         </div>
       </div>
-      <div class="text-[11px] text-brand-textMuted bg-[#f3f7f1] p-3 rounded-lg border border-brand-border">
+      <div class="text-[12px] text-brand-textMuted bg-[#f3f7f1] p-3 rounded-lg border border-brand-border">
         <strong>Notice:</strong> No classifier accuracy is fabricated — the repository ships training
         infrastructure, not a published benchmark. All numbers above are verifiable from the test suite.
       </div>
@@ -150,7 +158,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
             <svg class="w-4 h-4 text-brand-accentGreenDark" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             Generator Parameters
           </h3>
-          <span id="fingerprint-tag" class="text-[9px] font-mono px-2 py-0.5 bg-brand-bg text-brand-textMuted border border-brand-border rounded" title="Real SHA-256 of the demo parameters, computed in-browser">seed…</span>
+          <span id="fingerprint-tag" class="text-[12px] font-mono px-2 py-0.5 bg-brand-bg text-brand-textMuted border border-brand-border rounded" title="Real SHA-256 of the demo parameters, computed in-browser">seed…</span>
         </div>
 
         <div class="space-y-1.5">
@@ -176,7 +184,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
           </button>
           <button class="py-3 px-5 bg-brand-bg hover:bg-brand-border text-brand-textDark rounded-full text-xs font-semibold border border-brand-border transition duration-150" onclick="resetSimulation()">Reset</button>
         </div>
-        <p class="text-[10px] text-brand-textMuted leading-relaxed">
+        <p class="text-[12px] text-brand-textMuted leading-relaxed">
           The stream below is an illustrative, client-side re-enactment of the documented archetype
           tendencies (seeded, reproducible) — it is not output from the Python engine.
         </p>
@@ -186,7 +194,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
       <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm space-y-4">
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted">Student Profile Archetypes</h3>
-          <p class="text-[11px] text-brand-textMuted mt-1">All five factory-registered profiles from <span class="font-mono">generators/profiles.py</span>.</p>
+          <p class="text-[12px] text-brand-textMuted mt-1">All five factory-registered profiles from <span class="font-mono">generators/profiles.py</span>.</p>
         </div>
         <div class="grid grid-cols-1 gap-2" id="archetype-list"></div>
       </div>
@@ -197,7 +205,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
           <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           <h4 class="text-xs font-bold uppercase tracking-wider">Academic Disclosure &amp; Scope</h4>
         </div>
-        <p class="text-[11px] text-[#7d5012] leading-relaxed">
+        <p class="text-[12px] text-[#7d5012] leading-relaxed">
           Simulated learner behaviours are synthetic approximations for software validation. They are
           explicitly not diagnostic outputs. No medical or ADHD finding about any real person can be
           drawn from this framework.
@@ -217,17 +225,17 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
           <div id="node-FOCUSED" class="bg-brand-bg border border-brand-border rounded-xl p-4 flex flex-col items-center text-center transition-all duration-300">
             <span class="w-2.5 h-2.5 rounded-full bg-[#2c5222] mb-1"></span>
             <span class="text-xs font-bold text-brand-textDark">Focused State</span>
-            <p class="text-[10px] text-brand-textMuted mt-1 leading-normal">High coherence, stable latency, high accuracy</p>
+            <p class="text-[12px] text-brand-textMuted mt-1 leading-normal">High coherence, stable latency, high accuracy</p>
           </div>
           <div id="node-DISTRACTED" class="bg-brand-bg border border-brand-border rounded-xl p-4 flex flex-col items-center text-center transition-all duration-300">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mb-1"></span>
             <span class="text-xs font-bold text-brand-textDark">Distracted State</span>
-            <p class="text-[10px] text-brand-textMuted mt-1 leading-normal">High latency variance, accumulating fatigue, lower engagement</p>
+            <p class="text-[12px] text-brand-textMuted mt-1 leading-normal">High latency variance, accumulating fatigue, lower engagement</p>
           </div>
           <div id="node-IMPULSIVE" class="bg-brand-bg border border-brand-border rounded-xl p-4 flex flex-col items-center text-center transition-all duration-300">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 mb-1"></span>
             <span class="text-xs font-bold text-brand-textDark">Impulsive State</span>
-            <p class="text-[10px] text-brand-textMuted mt-1 leading-normal">Rapid responses, high repetition ratio</p>
+            <p class="text-[12px] text-brand-textMuted mt-1 leading-normal">Rapid responses, high repetition ratio</p>
           </div>
         </div>
       </div>
@@ -236,22 +244,22 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white border border-brand-border p-4 rounded-xl shadow-sm flex flex-col justify-between">
           <span class="text-xs text-brand-textMuted">Reaction Latency</span>
-          <div class="flex items-baseline gap-1 mt-1"><span id="stat-latency" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[9px] text-brand-textMuted">sec</span></div>
+          <div class="flex items-baseline gap-1 mt-1"><span id="stat-latency" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[12px] text-brand-textMuted">sec</span></div>
           <div class="w-full bg-brand-bg h-1 rounded-full mt-2 overflow-hidden"><div id="stat-bar-latency" class="bg-brand-textDark h-full transition-all duration-500" style="width:0%"></div></div>
         </div>
         <div class="bg-white border border-brand-border p-4 rounded-xl shadow-sm flex flex-col justify-between">
           <span class="text-xs text-brand-textMuted">Semantic Coherence</span>
-          <div class="flex items-baseline gap-1 mt-1"><span id="stat-coherence" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[9px] text-brand-textMuted">index</span></div>
+          <div class="flex items-baseline gap-1 mt-1"><span id="stat-coherence" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[12px] text-brand-textMuted">index</span></div>
           <div class="w-full bg-brand-bg h-1 rounded-full mt-2 overflow-hidden"><div id="stat-bar-coherence" class="bg-[#2c5222] h-full transition-all duration-500" style="width:0%"></div></div>
         </div>
         <div class="bg-white border border-brand-border p-4 rounded-xl shadow-sm flex flex-col justify-between">
           <span class="text-xs text-brand-textMuted">Calculated BAS</span>
-          <div class="flex items-baseline gap-1 mt-1"><span id="stat-bas" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[9px] text-brand-textMuted">score</span></div>
+          <div class="flex items-baseline gap-1 mt-1"><span id="stat-bas" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[12px] text-brand-textMuted">score</span></div>
           <div class="w-full bg-brand-bg h-1 rounded-full mt-2 overflow-hidden"><div id="stat-bar-bas" class="bg-[#2c5222] h-full transition-all duration-500" style="width:0%"></div></div>
         </div>
         <div class="bg-white border border-brand-border p-4 rounded-xl shadow-sm flex flex-col justify-between">
           <span class="text-xs text-brand-textMuted">Reward (perf+behav−cost)</span>
-          <div class="flex items-baseline gap-1 mt-1"><span id="stat-reward" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[9px] text-brand-textMuted">score</span></div>
+          <div class="flex items-baseline gap-1 mt-1"><span id="stat-reward" class="text-lg font-bold font-mono text-brand-textDark">0.00</span><span class="text-[12px] text-brand-textMuted">score</span></div>
           <div class="w-full bg-brand-bg h-1 rounded-full mt-2 overflow-hidden"><div id="stat-bar-reward" class="bg-brand-accentGreenDark h-full transition-all duration-500" style="width:0%"></div></div>
         </div>
       </div>
@@ -261,7 +269,7 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col h-[300px]">
           <div class="flex justify-between items-center border-b border-brand-border pb-3 mb-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted">Simulated Learner Traces</h4>
-            <span class="text-[9px] font-mono text-brand-textMuted">7-subject curriculum</span>
+            <span class="text-[12px] font-mono text-brand-textMuted">7-subject curriculum</span>
           </div>
           <div id="interaction-feed-list" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs">
             <div class="text-brand-textMuted italic text-center pt-20">Click "Start Live Stream" to generate synthetic behaviour logs.</div>
@@ -270,9 +278,9 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col h-[300px]">
           <div class="flex justify-between items-center border-b border-brand-border pb-3 mb-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted">Rule-Based Interventions</h4>
-            <span class="text-[9px] font-mono text-brand-textMuted">8 policies · cooldown</span>
+            <span class="text-[12px] font-mono text-brand-textMuted">8 policies · cooldown</span>
           </div>
-          <div id="intervention-log-list" class="flex-1 overflow-y-auto space-y-2 pr-1 text-[11px] font-mono">
+          <div id="intervention-log-list" class="flex-1 overflow-y-auto space-y-2 pr-1 text-[12px] font-mono">
             <div class="text-brand-textMuted italic text-center pt-20 font-sans">Awaiting behaviour streams to run intervention scoring…</div>
           </div>
         </div>
@@ -367,12 +375,15 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
 
 </main>
 
-<footer class="border-t border-brand-border bg-white py-6 px-8 text-center text-xs text-brand-textMuted mt-12">
-  <p>Birla Institute of Technology, Mesra © 2026 · B.Tech CSE Summer Project.</p>
-  <p class="mt-1 font-mono text-[10px] leading-relaxed">
-    Synthetic demo only — not a diagnostic tool. Source:
-    <a class="underline text-brand-textDark" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">github.com/saminadamn/behavioral-attention-score</a>
-  </p>
+<footer class="gov bg-[#06214A] text-white mt-8">
+  <div class="tricolour"></div>
+  <div class="max-w-[1180px] mx-auto px-4 py-5 text-[13.5px] flex flex-col md:flex-row justify-between gap-2">
+    <p>Birla Institute of Technology, Mesra &middot; B.Tech CSE &middot; Summer Project 2026 / Minor Project 2026 / Major Project 2027</p>
+    <p class="text-[#DCE5EF]">
+      Synthetic demo &mdash; not a diagnostic tool &middot;
+      <a class="underline" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">Source on GitHub</a>
+    </p>
+  </div>
 </footer>
 
 <script>
@@ -436,7 +447,7 @@ async function onSeedChange(){
   const seed = document.getElementById('config-seed').value;
   document.getElementById('val-seed').innerText = seed;
   rng = mulberry32(parseInt(seed,10));
-  const payload = JSON.stringify({seed:parseInt(seed,10), archetype:activeArchetype.id, demo:"bas-simview-v1"});
+  const payload = JSON.stringify({seed:parseInt(seed,10), archetype:activeArchetype.id, demo:"bas-demo-v1"});
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
   const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   document.getElementById('fingerprint-tag').innerText = "sha256-" + hex.slice(0,8) + "…" + hex.slice(-4);
@@ -462,9 +473,9 @@ function renderArchetypes(){
     <div class="p-3.5 rounded-xl border cursor-pointer transition flex flex-col gap-1.5 ${a.id===activeArchetype.id?'ring-2 ring-brand-textDark bg-brand-bg border-brand-border':'border-brand-border bg-white hover:border-brand-textMuted'}" onclick="selectArchetype('${a.id}')">
       <div class="flex justify-between items-center">
         <span class="text-xs font-bold text-brand-textDark">${a.name}</span>
-        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full border ${a.pill}">Profile</span>
+        <span class="text-[12px] font-bold px-2 py-0.5 rounded-full border ${a.pill}">Profile</span>
       </div>
-      <span class="text-[11px] text-brand-textMuted leading-relaxed">${a.desc}</span>
+      <span class="text-[12px] text-brand-textMuted leading-relaxed">${a.desc}</span>
     </div>`).join('');
 }
 function selectArchetype(id){
@@ -488,9 +499,9 @@ function loadChapter(key){
   document.getElementById('docs-content-pane').innerHTML = `
     <h4 class="text-xs font-bold uppercase tracking-wider text-brand-accentGreenDark mb-2">${chap.title}</h4>
     <p class="text-xs text-brand-textMuted leading-relaxed">${chap.text}</p>
-    <div class="mt-6 pt-3 border-t border-brand-border text-[10px] text-brand-textMuted flex items-center justify-between">
+    <div class="mt-6 pt-3 border-t border-brand-border text-[12px] text-brand-textMuted flex items-center justify-between">
       <span>B.Tech Thesis · MC300 · CSE, BIT Mesra</span>
-      <span class="font-mono text-[9px] text-[#2c5222] font-semibold">repo-verified</span>
+      <span class="font-mono text-[12px] text-[#2c5222] font-semibold">repo-verified</span>
     </div>`;
 }
 
@@ -504,11 +515,11 @@ function renderWeightMatrix(){
         <input type="checkbox" ${f.enabled?'checked':''} class="w-4 h-4 accent-[#2c5222] rounded" onchange="toggleFeature('${key}')">
         <div>
           <span class="text-xs font-bold text-brand-textDark block">${f.name}</span>
-          <span class="text-[10px] text-brand-textMuted">weight w = ${f.weight}${f.inverse?' · inverse polarity':''}</span>
+          <span class="text-[12px] text-brand-textMuted">weight w = ${f.weight}${f.inverse?' · inverse polarity':''}</span>
         </div>
       </div>
       <div class="text-right">
-        <span class="text-[10px] text-brand-textMuted block">e value</span>
+        <span class="text-[12px] text-brand-textMuted block">e value</span>
         <span class="text-xs font-mono font-bold text-brand-textDark">${f.val.toFixed(2)}</span>
       </div>
     </div>`;}).join('');
@@ -644,11 +655,11 @@ function runSimulationStep(){
   if(currentAttentionState==="IMPULSIVE") badge="bg-rose-500/10 text-rose-600 border-rose-200";
   feed.innerHTML = `
     <div class="bg-brand-bg p-3 rounded-xl border border-brand-border flex flex-col gap-1.5 animate-fadeIn">
-      <div class="flex justify-between items-center text-[10px]">
+      <div class="flex justify-between items-center text-[12px]">
         <span class="text-brand-textMuted font-mono">${ts} · #${simStepCount}</span>
         <span class="px-2 py-0.5 rounded-full border font-bold uppercase tracking-wider ${badge}">${currentAttentionState}</span>
       </div>
-      <div class="text-[11px] text-brand-textDark"><strong class="text-brand-textMuted">[${p.subject}]</strong> ${p.prompt}</div>
+      <div class="text-[12px] text-brand-textDark"><strong class="text-brand-textMuted">[${p.subject}]</strong> ${p.prompt}</div>
     </div>` + feed.innerHTML;
 }
 
@@ -685,7 +696,7 @@ function decideIntervention(latency, repetition, engagement, fatigue){
 
   log.innerHTML=`
     <div class="p-3 bg-brand-bg border border-brand-border rounded-xl animate-fadeIn">
-      <div class="text-[10px] text-brand-textMuted mb-1">${ts} · interaction #${simStepCount}</div>
+      <div class="text-[12px] text-brand-textMuted mb-1">${ts} · interaction #${simStepCount}</div>
       <p class="leading-relaxed text-brand-textDark">${msg}</p>
     </div>` + log.innerHTML;
   return policy!==null;

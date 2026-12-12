@@ -6,6 +6,7 @@
 <title>BAS Validation // Robustness Audit</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = { theme: { extend: {
   fontFamily: { sans: ['"Plus Jakarta Sans"','sans-serif'], mono: ['"JetBrains Mono"','monospace'] },
@@ -15,29 +16,55 @@ tailwind.config = { theme: { extend: {
 }}}
 </script>
 <style>
-body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a}
+body{background:#EEF2F7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a}
 ::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:#f0f3ee}
 ::-webkit-scrollbar-thumb{background:#cbd3c6;border-radius:10px}
+
+.gov{font-family:'Noto Sans',sans-serif}
+.gov-deva{font-family:'Noto Sans Devanagari',sans-serif}
+.tricolour{height:5px;background:linear-gradient(to right,#FF9933 0 33.33%,#FFFFFF 33.33% 66.66%,#138808 66.66% 100%)}
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-<header class="border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
-  <div class="flex items-center gap-4">
-    <svg class="w-8 h-8 text-brand-textDark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4"/><path d="M50 20 L75 40 L75 70 L50 90 L25 70 L25 40 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg>
-    <div>
-      <span class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Birla Institute of Technology, Mesra</span>
-      <h1 class="text-sm font-bold tracking-tight">BAS Validation <span class="text-brand-textMuted font-normal">| Robustness Audit</span></h1>
+<header class="gov">
+  <div class="bg-[#06214A] text-white text-[13px]">
+    <div class="max-w-[1180px] mx-auto px-4 py-1.5 flex justify-between items-center gap-3">
+      <span class="font-semibold">Birla Institute of Technology, Mesra &middot; Department of Computer Science</span>
+      <span class="hidden md:inline text-[#DCE5EF]">B.Tech Research Project &middot; 2026&ndash;2027</span>
     </div>
   </div>
-  <div class="flex items-center gap-3">
-    <a href="index.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">← Simulation Demo</a>
-    <a href="dashboard.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">Real Engine Dashboard</a>
-    <a href="experimental_rl.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">Experimental RL</a>
-    <span class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-semibold px-3 py-1.5 rounded-full border border-[#cbdcb5]">
-      Computed by the Python engine
-    </span>
+  <div class="tricolour"></div>
+
+  <div class="bg-white border-b-2 border-[#C2CDDB]">
+    <div class="max-w-[1180px] mx-auto px-4 py-4 flex items-center gap-4">
+      <svg class="w-14 h-14 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#09306B"/>
+        <circle cx="50" cy="50" r="34" stroke="#FF9933" stroke-width="3"/>
+        <circle cx="50" cy="50" r="9" fill="#FF9933"/>
+        <path d="M50 16 L50 84 M16 50 L84 50" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M26 26 L74 74 M74 26 L26 74" stroke="#FFFFFF" stroke-width="1.5" opacity=".65"/>
+      </svg>
+      <div class="flex-1 min-w-0">
+        <h1 class="text-[26px] md:text-[32px] font-extrabold leading-tight text-[#09306B]">Behavioral Attention Score</h1>
+        <p lang="hi" class="gov-deva text-[15px] md:text-[20px] font-semibold text-[#16202E] leading-tight">व्यवहार आधारित ध्यान स्कोर</p>
+      </div>
+      <div class="hidden lg:block text-right">
+        <div class="inline-block bg-[#138808] text-white text-[13px] font-bold px-3 py-1.5 rounded-full">VALIDATION STUDY</div>
+        <p class="text-[12px] text-[#4A5A6E] mt-1.5">Samina Parveen &middot; BTECH/10007/23</p>
+      </div>
+    </div>
   </div>
+
+  <nav class="bg-[#09306B]">
+    <div class="max-w-[1180px] mx-auto px-4 flex flex-wrap text-[14px] font-semibold">
+      <a href="index.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Simulation</a>
+      <a href="dashboard.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Dashboard</a>
+      <span class="px-4 py-2.5 bg-[#FF9933] text-[#06214A] font-bold rounded-t-xl">Validation</span>
+      <a href="experimental_rl.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Experimental RL</a>
+      <a href="try.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Try It</a>
+    </div>
+  </nav>
 </header>
 
 <main class="flex-1 max-w-6xl w-full mx-auto p-6 md:p-8 space-y-8">
@@ -52,7 +79,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
     <p class="text-sm text-brand-textMuted leading-relaxed max-w-3xl">
       Rather than only trusting the synthetic-dataset statistics, we constructed specific
       adversarial cases — each one isolating a single behavioural pattern — and checked
-      whether <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">BASEngine</span>'s
+      whether <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">BASEngine</span>'s
       score moved the way that pattern implies. This is the same methodology used to
       clinically stress-test the companion live classifier in
       <a class="font-mono bg-brand-bg text-brand-textDark px-1.5 py-0.5 rounded border border-brand-border underline decoration-dotted" href="https://github.com/saminadamn/ADHD-behavioral-attention-score" target="_blank">ADHD-behavioral-attention-score</a>,
@@ -61,18 +88,18 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
     </p>
   </section>
 
-  <!-- QUESTIONNAIRE VALIDATION (live classifier, post-summer-project) -->
+  <!-- QUESTIONNAIRE VALIDATION (live classifier, after the Minor Project) -->
   <section class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
     <div>
       <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-blueTint text-[#1e3a8a] text-xs font-bold rounded-full border border-[#c7d9f5] mb-3">
-        📋 After the summer project
+        📋 After the Minor Project
       </span>
       <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted border-b border-brand-border pb-3">
         Survey-question validation — the live classifier, not this repo's simulator
       </h3>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed pt-2">
-        This repo (and the summer Minor Project it came from) only ever scores a <em>synthetic</em>
-        dataset. The follow-on work — done after the summer project, on the separate live
+      <p class="text-[12px] text-brand-textMuted leading-relaxed pt-2">
+        This repo (and the Minor Project it came from) only ever scores a <em>synthetic</em>
+        dataset. The follow-on work — done after the Minor Project, on the separate live
         <a class="font-mono bg-brand-bg text-brand-textDark px-1.5 py-0.5 rounded border border-brand-border underline decoration-dotted" href="https://github.com/saminadamn/ADHD-behavioral-attention-score" target="_blank">ADHD-behavioral-attention-score</a>
         classifier — went further: ten classroom turns were hand-written, each embodying one item
         from a standard 50-item clinical ADHD assessment instrument (DSM-5-TR / ASRS-style
@@ -82,136 +109,136 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
       </p>
     </div>
     <div class="flex items-center justify-between">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-brand-textMuted">Scroll through all 10 turns</span>
-      <span class="text-[10px] text-brand-textMuted font-mono">↕ one continuous session</span>
+      <span class="text-[12px] font-bold uppercase tracking-wider text-brand-textMuted">Scroll through all 10 turns</span>
+      <span class="text-[12px] text-brand-textMuted font-mono">↕ one continuous session</span>
     </div>
     <div class="h-[440px] overflow-y-auto space-y-3 pr-1 border border-brand-border rounded-2xl p-4 bg-brand-bg">
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Baseline <span class="font-normal text-brand-textMuted">— No symptoms (control turn)</span></span>
-          <span class="bg-brand-accentGreen text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ Focused · 97%</span>
+          <span class="bg-brand-accentGreen text-brand-accentGreenDark text-[12px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ Focused · 97%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "What is photosynthesis?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(6.5s)</span>: "Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen, using chlorophyll in their leaves."</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward +4.83 · BAS → 54.8 · tier ENCOURAGE</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "What is photosynthesis?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(6.5s)</span>: "Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen, using chlorophyll in their leaves."</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward +4.83 · BAS → 54.8 · tier ENCOURAGE</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q1 <span class="font-normal text-brand-textMuted">— Careless mistakes on a routine task (DSM-5-TR A1)</span></span>
-          <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 64%</span>
+          <span class="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 64%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you solve 24 plus 18?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(3.0s)</span>: "42… wait no, 32. I mean 42. Sorry, 42."</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward −3.87 · BAS → 51.0 · tier ENCOURAGE</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you solve 24 plus 18?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(3.0s)</span>: "42… wait no, 32. I mean 42. Sorry, 42."</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward −3.87 · BAS → 51.0 · tier ENCOURAGE</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q2 / Q3 <span class="font-normal text-brand-textMuted">— Can't hold attention; not listening (A1)</span></span>
-          <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 54%</span>
+          <span class="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 54%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you summarize the chapter we just read about the water cycle?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(9.5s)</span>: "Uh, it was about… water? I don't really remember, can you repeat the question?"</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward −2.16 · BAS → 48.8 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you summarize the chapter we just read about the water cycle?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(9.5s)</span>: "Uh, it was about… water? I don't really remember, can you repeat the question?"</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward −2.16 · BAS → 48.8 · tier SIMPLIFY</p>
       </div>
 
       <div class="bg-white border border-rose-200 rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q4 <span class="font-normal text-brand-textMuted">— Starts tasks, doesn't finish them (A1)</span></span>
-          <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 90%</span>
+          <span class="bg-rose-100 text-rose-700 text-[12px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 90%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Please write two sentences describing your favorite animal."</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(4.0s)</span>: "My favorite animal is" <em>(trails off)</em></p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward +0.00 · BAS → 48.8 · tier SIMPLIFY</p>
-        <p class="text-[10px] text-rose-700 bg-rose-50 border border-rose-200 rounded px-2 py-1">⚠ Originally misclassified <strong>Focused</strong> with positive reward, before the repetition/completeness fix — the worst failure mode.</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Please write two sentences describing your favorite animal."</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(4.0s)</span>: "My favorite animal is" <em>(trails off)</em></p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward +0.00 · BAS → 48.8 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-rose-700 bg-rose-50 border border-rose-200 rounded px-2 py-1">⚠ Originally misclassified <strong>Focused</strong> with positive reward, before the repetition/completeness fix — the worst failure mode.</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q6 <span class="font-normal text-brand-textMuted">— Avoids/resists sustained mental effort (A1)</span></span>
-          <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 100%</span>
+          <span class="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 100%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you read this paragraph and explain what it means in your own words?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(2.0s)</span>: "Do we have to do this one? It's long, can we skip it?"</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward +0.00 · BAS → 48.8 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you read this paragraph and explain what it means in your own words?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(2.0s)</span>: "Do we have to do this one? It's long, can we skip it?"</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward +0.00 · BAS → 48.8 · tier SIMPLIFY</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q8 <span class="font-normal text-brand-textMuted">— Pulled off-track by external stimuli (A1)</span></span>
-          <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 78%</span>
+          <span class="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 78%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "What were the main causes of World War I?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(14.0s)</span>: "Wait is that a bird outside? Sorry — causes, um, there was an archduke I think, and also did you hear that noise?"</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward −3.12 · BAS → 45.7 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "What were the main causes of World War I?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(14.0s)</span>: "Wait is that a bird outside? Sorry — causes, um, there was an archduke I think, and also did you hear that noise?"</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward −3.12 · BAS → 45.7 · tier SIMPLIFY</p>
       </div>
 
       <div class="bg-white border border-[#c7d9f5] rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q16 <span class="font-normal text-brand-textMuted">— Answers before the question is finished (A2)</span></span>
-          <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 89%</span>
+          <span class="bg-rose-100 text-rose-700 text-[12px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 89%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you tell me what you think the answer to this long, multi-part question about the area of a circle, given radius five, might possibly be?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(0.6s)</span>: "Twenty-five pi!"</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward +0.00 · BAS → 45.7 · tier SIMPLIFY</p>
-        <p class="text-[10px] text-[#1e3a8a] bg-[#eef4fb] border border-[#c7d9f5] rounded px-2 py-1">⚠ This is the case that exposed the latency-vs-question-complexity gap, leading to <span class="font-mono">prematurity_score</span>.</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Can you tell me what you think the answer to this long, multi-part question about the area of a circle, given radius five, might possibly be?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(0.6s)</span>: "Twenty-five pi!"</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward +0.00 · BAS → 45.7 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-[#1e3a8a] bg-[#eef4fb] border border-[#c7d9f5] rounded px-2 py-1">⚠ This is the case that exposed the latency-vs-question-complexity gap, leading to <span class="font-mono">prematurity_score</span>.</p>
       </div>
 
       <div class="bg-white border border-rose-200 rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q17 / Q10 <span class="font-normal text-brand-textMuted">— Can't wait turn; fidgety, rushed (A2)</span></span>
-          <span class="bg-rose-100 text-rose-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 100%</span>
+          <span class="bg-rose-100 text-rose-700 text-[12px] font-bold px-2 py-0.5 rounded-full border border-rose-200">✓ Impulsive · 100%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Okay, when you're ready, tell me about your weekend."</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(0.8s)</span>: "canwegonowcanwegonow okay fine can we go"</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward −5.00 · BAS → 40.7 · tier SIMPLIFY</p>
-        <p class="text-[10px] text-rose-700 bg-rose-50 border border-rose-200 rounded px-2 py-1">⚠ Also originally misclassified <strong>Focused</strong> with positive reward — the other case behind the repetition/completeness fix.</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Okay, when you're ready, tell me about your weekend."</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(0.8s)</span>: "canwegonowcanwegonow okay fine can we go"</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward −5.00 · BAS → 40.7 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-rose-700 bg-rose-50 border border-rose-200 rounded px-2 py-1">⚠ Also originally misclassified <strong>Focused</strong> with positive reward — the other case behind the repetition/completeness fix.</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q36 <span class="font-normal text-brand-textMuted">— Hyperfocus, long &amp; engaged (Barkley BDEFS)</span></span>
-          <span class="bg-brand-accentGreen text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ Focused · 98%</span>
+          <span class="bg-brand-accentGreen text-brand-accentGreenDark text-[12px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ Focused · 98%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Tell me everything you know about how volcanoes form."</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(11.0s)</span>: "Volcanoes form at tectonic plate boundaries where magma rises through the crust; there are shield volcanoes, stratovolcanoes, and cinder cones, each shaped by viscosity and eruption style."</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward +7.83 · BAS → 48.5 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "Tell me everything you know about how volcanoes form."</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(11.0s)</span>: "Volcanoes form at tectonic plate boundaries where magma rises through the crust; there are shield volcanoes, stratovolcanoes, and cinder cones, each shaped by viscosity and eruption style."</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward +7.83 · BAS → 48.5 · tier SIMPLIFY</p>
       </div>
 
       <div class="bg-white border border-brand-border rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-bold text-brand-textDark">Q37 <span class="font-normal text-brand-textMuted">— Quick escalation to frustration (Barkley BDEFS)</span></span>
-          <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 52%</span>
+          <span class="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded-full border border-amber-200">✓ Distracted · 52%</span>
         </div>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "That answer isn't quite right, can you try again?"</p>
-        <p class="text-[11px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[10px]">(1.5s)</span>: "I don't want to do this anymore, this is stupid, I already told you the answer."</p>
-        <p class="text-[10px] text-brand-textMuted font-mono">reward −3.12 · BAS → 45.4 · tier SIMPLIFY</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Prompt:</strong> "That answer isn't quite right, can you try again?"</p>
+        <p class="text-[12px] text-brand-textMuted"><strong class="text-brand-textDark">Response</strong> <span class="font-mono text-[12px]">(1.5s)</span>: "I don't want to do this anymore, this is stupid, I already told you the answer."</p>
+        <p class="text-[12px] text-brand-textMuted font-mono">reward −3.12 · BAS → 45.4 · tier SIMPLIFY</p>
       </div>
 
     </div>
     <div class="flex flex-wrap items-center gap-4 pt-1">
       <span class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-bold px-3 py-1.5 rounded-full border border-[#cbdcb5]">10 / 10 match the expected label</span>
-      <span class="text-[11px] text-brand-textMuted">Final BAS after all ten turns: <span class="font-mono font-semibold">45.4</span>, starting from 54.8</span>
+      <span class="text-[12px] text-brand-textMuted">Final BAS after all ten turns: <span class="font-mono font-semibold">45.4</span>, starting from 54.8</span>
     </div>
-    <p class="text-[11px] text-brand-textMuted leading-relaxed">
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">
       Two of these ten cases <em>failed</em> on the first run and drove real fixes — Q4 and Q17/Q10
       originally misclassified as Focused with a positive reward (the worst failure mode: raises BAS
       and withholds the intervention), which is what led to the
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">repetition_score</span> /
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">completeness_score</span>
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">repetition_score</span> /
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">completeness_score</span>
       signals, and Q16 exposed the latency-vs-question-complexity gap that led to
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">prematurity_score</span>
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">prematurity_score</span>
       — the table above is the result <em>after</em> those fixes, not the original run. Full detail,
       per-turn interventions, and the reproduce command are in
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/questionnaire_validation.md</span>
-      and <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/model_limitations.md</span>
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/questionnaire_validation.md</span>
+      and <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/model_limitations.md</span>
       in that repo; the same ten cases are regression-tested in
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">backend/tests/test_questionnaire_constructs.py</span>.
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">backend/tests/test_questionnaire_constructs.py</span>.
     </p>
     <div class="bg-[#eef4fb] border border-[#c7d9f5] rounded-xl p-4">
-      <p class="text-[11px] text-[#1e3a8a] leading-relaxed">
+      <p class="text-[12px] text-[#1e3a8a] leading-relaxed">
         <strong>Not a validation study against the questionnaire itself.</strong> The classifier
         takes one classroom turn (prompt + response + latency), not a 50-item self-report, and a
         single turn can't establish onset, cross-setting presence, or impairment — what an actual
@@ -244,34 +271,34 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
             <td class="py-3 px-3 text-brand-textMuted">Correct, coherent, low-repetition response, answered quickly for this student's own baseline.</td>
             <td class="py-3 px-3 font-mono">0.915</td>
             <td class="py-3 px-3 font-mono">0.899</td>
-            <td class="py-3 px-3"><span class="bg-brand-accentGreen text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ stays high, as expected</span></td>
+            <td class="py-3 px-3"><span class="bg-brand-accentGreen text-brand-accentGreenDark text-[12px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ stays high, as expected</span></td>
           </tr>
           <tr class="border-b border-brand-border/50">
             <td class="py-3 px-3 font-semibold">Premature answer to a complex question</td>
             <td class="py-3 px-3 text-brand-textMuted">2-word correct answer in 0.3s to a question whose own reading time is 14s — answered before there was time to read it.</td>
-            <td class="py-3 px-3 font-mono">0.912 <span class="text-[10px] text-brand-amber">(indistinguishable from the fluent case — blind spot)</span></td>
+            <td class="py-3 px-3 font-mono">0.912 <span class="text-[12px] text-brand-amber">(indistinguishable from the fluent case — blind spot)</span></td>
             <td class="py-3 px-3 font-mono font-bold">0.821</td>
-            <td class="py-3 px-3"><span class="bg-brand-accentGreen text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ fixed — now clearly separated</span></td>
+            <td class="py-3 px-3"><span class="bg-brand-accentGreen text-brand-accentGreenDark text-[12px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ fixed — now clearly separated</span></td>
           </tr>
           <tr>
             <td class="py-3 px-3 font-semibold">Garbled, repetitive response</td>
             <td class="py-3 px-3 text-brand-textMuted">Run-on, repeated phrase ("can we go now can we go now…") with low coherence, despite a high synthetic correctness score.</td>
             <td class="py-3 px-3 font-mono">0.672</td>
             <td class="py-3 px-3 font-mono">0.672</td>
-            <td class="py-3 px-3"><span class="bg-[#eaf1ec] text-brand-accentGreenDark text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ control — already handled correctly</span></td>
+            <td class="py-3 px-3"><span class="bg-[#eaf1ec] text-brand-accentGreenDark text-[12px] font-bold px-2 py-0.5 rounded-full border border-[#cbdcb5]">✓ control — already handled correctly</span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="text-[11px] text-brand-textMuted leading-relaxed">
-      The second row is the actual finding: <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">abs_normalized_latency</span>
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">
+      The second row is the actual finding: <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">abs_normalized_latency</span>
       only compares a response's speed to that same student's own history, so it had no way to tell
       "fast for this student" apart from "implausibly fast for this question." We added
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">prompt_relative_latency</span>
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">prompt_relative_latency</span>
       — latency expressed as a multiple of the prompt's own reading time — as an 11th weighted feature.
       The third row is a control: a pattern that was <em>already</em> handled correctly (by the existing
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">coherence</span> /
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">repetition_ratio</span> weighting), included here so the audit isn't reporting only the failure it found.
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">coherence</span> /
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">repetition_ratio</span> weighting), included here so the audit isn't reporting only the failure it found.
     </p>
   </section>
 
@@ -280,7 +307,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
     <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm space-y-2">
       <span class="text-xs text-brand-textMuted block">Regression tests added</span>
       <span class="text-3xl font-bold font-mono">3</span>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed">
+      <p class="text-[12px] text-brand-textMuted leading-relaxed">
         Unit tests on the new ratio computation and its zero-reading-time guard, plus one
         end-to-end test that fails if the fix is reverted (the score gap collapses back to ~0.01).
       </p>
@@ -288,7 +315,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
     <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm space-y-2">
       <span class="text-xs text-brand-textMuted block">Full suite after the fix</span>
       <span class="text-3xl font-bold font-mono">480<span class="text-sm text-brand-textMuted"> / 480</span></span>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed">
+      <p class="text-[12px] text-brand-textMuted leading-relaxed">
         <span class="font-mono">pytest tests/test_bas.py tests/test_evaluation.py</span> — including the
         100,000-record stress test — all passing, confirming the fix doesn't regress any other engine behaviour.
       </p>
@@ -296,7 +323,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
     <div class="bg-white border border-brand-border rounded-2xl p-6 shadow-sm space-y-2">
       <span class="text-xs text-brand-textMuted block">Separation after fix</span>
       <span class="text-3xl font-bold font-mono text-brand-accentGreenDark">0.078</span>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed">
+      <p class="text-[12px] text-brand-textMuted leading-relaxed">
         Score gap between the fluent and premature cases, up from 0.003 before the fix —
         the regression test asserts this stays ≥ 0.05.
       </p>
@@ -309,9 +336,9 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
       <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted border-b border-brand-border pb-3 mb-1">
         Ablation study — what each part of the engine is actually worth
       </h3>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed pt-2">
+      <p class="text-[12px] text-brand-textMuted leading-relaxed pt-2">
         Freshly re-run against the current (post-fix) engine using
-        <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">AblationRunner</span>
+        <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">AblationRunner</span>
         (Module 13): one baseline run, then one run per row with exactly that
         piece zero-weighted and everything else held fixed —
         30 students × 3 sessions, seed 42, 9,102 records.
@@ -360,7 +387,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
             <td class="py-3 px-3 font-mono">BAS mean</td>
             <td class="py-3 px-3 font-mono">0.7436</td>
             <td class="py-3 px-3 font-mono">0.7436</td>
-            <td class="py-3 px-3 text-brand-textMuted">no change — by design: <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">classifier_confidence</span> is zero-weight unless a trained predictor is injected</td>
+            <td class="py-3 px-3 text-brand-textMuted">no change — by design: <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">classifier_confidence</span> is zero-weight unless a trained predictor is injected</td>
           </tr>
           <tr class="border-b border-brand-border/50">
             <td class="py-3 px-3 font-semibold">reward: performance</td>
@@ -389,13 +416,13 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
         </tbody>
       </table>
     </div>
-    <p class="text-[11px] text-brand-textMuted leading-relaxed">
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">
       The point of an ablation table is as much about what <em>doesn't</em> move as what does —
       the confidence-weighting row is correctly a no-op here because that signal is opt-in and off by
       default, not a bug in the ablation itself. Full category/policy ablation (reward categories,
       intervention policies) and the reward-weight and need-threshold sensitivity sweeps are in
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/APPENDIX_ANALYSIS.md</span>,
-      reproducible via <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">run_appendix_analysis.py</span>.
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/APPENDIX_ANALYSIS.md</span>,
+      reproducible via <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">run_appendix_analysis.py</span>.
     </p>
   </section>
 
@@ -405,8 +432,8 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
       <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted border-b border-brand-border pb-3 mb-1">
         Offline-RL comparison — does a learned policy agree with the logged one?
       </h3>
-      <p class="text-[11px] text-brand-textMuted leading-relaxed pt-2">
-        Freshly re-run via <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">run_comparison_study.py</span>
+      <p class="text-[12px] text-brand-textMuted leading-relaxed pt-2">
+        Freshly re-run via <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">run_comparison_study.py</span>
         (20 students × 3 sessions, seed 42): eight agents trained offline on the same logged
         rule-based-policy dataset, then measured against the one metric that's actually valid
         offline — how often the trained policy's greedy action agrees with the logged action,
@@ -477,19 +504,19 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
         </tbody>
       </table>
     </div>
-    <p class="text-[11px] text-brand-textMuted leading-relaxed">
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">
       CQL and BCQ — the two agents explicitly built to penalize actions far from the logged
       behaviour — agree with the logged policy on roughly 86–88% of actions, against 1.5–4.8% for
       the unconstrained DQN family. That gap is the actual evidence for "conservative offline
       methods avoid extrapolating to actions the data never showed," not an assumption. One honest
-      wrinkle: <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">IQL</span>
+      wrinkle: <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">IQL</span>
       — also designed for offline data — agrees only 2.4% of the time here, about the same as plain
       DQN, so "offline-specific" alone doesn't predict this outcome; the conservatism mechanism
       (explicit penalty in CQL/BCQ vs. implicit expectile regression in IQL) appears to matter more
       than the offline/online label.
     </p>
     <div class="bg-[#fcf8f2] border border-[#ebd7be] rounded-xl p-4">
-      <p class="text-[11px] text-[#7d5012] leading-relaxed">
+      <p class="text-[12px] text-[#7d5012] leading-relaxed">
         <strong>Caveat, stated plainly:</strong> <span class="font-mono bg-white px-1 py-0.5 rounded border border-brand-amberBorder">avg_reward_logged_dataset</span>
         is identical across every row (−0.0033) because none of these algorithms regenerates
         sessions — it's the same observed reward replayed, not a causal per-policy reward. Loss and
@@ -500,12 +527,12 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
         for the full discussion of why offline agreement and causal reward are different questions.
       </p>
     </div>
-    <p class="text-[11px] text-brand-textMuted leading-relaxed">
+    <p class="text-[12px] text-brand-textMuted leading-relaxed">
       The companion classifier comparison (Logistic Regression / Random Forest / MLP / LSTM) all
       scored a perfect 1.0 accuracy and F1 on this run — expected and not a strong result on its own,
       since the classifier is trained to recover the generator's own labeling rule from fully
       observable features, not to diagnose anything in the real world (see
-      <span class="font-mono bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/DEEP_LEARNING_COMPARISON.md</span>).
+      <span class="font-mono break-all bg-brand-bg px-1 py-0.5 rounded border border-brand-border">docs/DEEP_LEARNING_COMPARISON.md</span>).
     </p>
   </section>
 
@@ -515,7 +542,7 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
       <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       <h4 class="text-xs font-bold uppercase tracking-wider">What this is not</h4>
     </div>
-    <p class="text-[11px] text-[#7d5012] leading-relaxed">
+    <p class="text-[12px] text-[#7d5012] leading-relaxed">
       This is a software-robustness audit of a synthetic-data scoring engine, not a clinical validation
       study. The three cases above are hand-constructed, not drawn from a real assessment instrument —
       the project that stress-tests against an actual clinical questionnaire is the separate
@@ -528,8 +555,15 @@ body{background:#f8faf7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
 
 </main>
 
-<footer class="text-center text-[10px] text-brand-textMuted py-6">
-  Birla Institute of Technology, Mesra — Behavioral Attention Score (BAS) research prototype
+<footer class="gov bg-[#06214A] text-white mt-8">
+  <div class="tricolour"></div>
+  <div class="max-w-[1180px] mx-auto px-4 py-5 text-[13.5px] flex flex-col md:flex-row justify-between gap-2">
+    <p>Birla Institute of Technology, Mesra &middot; B.Tech CSE &middot; Summer Project 2026 / Minor Project 2026 / Major Project 2027</p>
+    <p class="text-[#DCE5EF]">
+      Synthetic demo &mdash; not a diagnostic tool &middot;
+      <a class="underline" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">Source on GitHub</a>
+    </p>
+  </div>
 </footer>
 
 </body>

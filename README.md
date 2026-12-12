@@ -75,8 +75,9 @@ run_appendix_analysis.py   # Ablation, sensitivity, seeds, significance, errors 
 
 tests/    # Unit, integration, and stress tests
 docs/     # Architecture, pipeline, orchestration, API, testing, design notes
-web/      # index.html (interactive demo), dashboard.html (real-engine
-          #   dashboard), experimental_rl.html (offline-RL explainer)
+web/      # index.html (interactive demo), try.html (classify an answer),
+          #   dashboard.html (real-engine dashboard), validation.html
+          #   (construct validity), experimental_rl.html (offline-RL explainer)
 ```
 
 ## Screenshots
@@ -84,6 +85,58 @@ web/      # index.html (interactive demo), dashboard.html (real-engine
 **Landing page** (`web/index.html`) — deterministic client-side simulation arena, thesis implementation stats, and student archetype cards:
 
 ![Landing page](docs/screenshots/landing_page.png)
+
+**Try It** (`web/try.html`) — a five-question assessment. Pick a school level, then for
+each question either choose one of five written responses or speak the answer aloud. Every
+answer is scored, the running attention score is chained across the five turns, and the
+page ends with a student report: score trajectory against the support-tier bands, the
+split across Focused / Distracted / Impulsive, variability (IIV), and the tier reached.
+
+Per-answer classifications are precomputed by the live classifier
+(`backend/scripts/export_try_data.py` in `ADHD-behavioral-attention-score`) and shipped as
+`web/data/try.json`, because the topic-shift feature needs a sentence-transformer that
+cannot run in the browser. The turn-to-turn chaining *is* computed in the page, because a
+turn's reward depends on the state before it; the reward matrix, confidence floor, score
+bounds and tier cutoffs are exported into `try.json` straight from `reward_modeler` and
+`bas_tracker`, so the arithmetic matches the backend rather than copying numbers that
+could drift.
+
+![Try It](docs/screenshots/try_it.png)
+
+Each question offers five responses — on task, off topic, rushed, repetitive and
+unfinished — with the speak panel beside them, so the same question can be answered either
+way and both feed the same chain.
+
+![Try It — question and spoken answer](docs/screenshots/try_it_speech.png)
+
+After each answer the page shows every feature against the threshold it was tested on, and
+says so when the classifier disagrees with how the answer was written. A reply that opens
+on topic and then derails is called Focused: topic shift is computed from one embedding of
+the whole reply, so the on-topic opening pulls the score back under the 0.55 cutoff.
+Latency crossed its threshold and was outvoted.
+
+![Try It — feature breakdown](docs/screenshots/try_it_explained.png)
+
+Two limits are visible rather than hidden. The repetition rule fires above 0.5, but the
+score is repeats divided by length, so the nine repetitive answers land between 0.083 and
+0.429 however often words recur — on a realistic sentence the rule cannot fire, and the
+page claims no expected label for them. And when the five answers tie, the report says
+"Mixed" instead of naming a winner on a 2–2–1 split.
+
+![Try It — student report](docs/screenshots/try_it_report.png)
+
+**Speak the answer** sends a clip to Saaras v4 through the FastAPI backend, which holds the
+Sarvam key — a static page cannot. The reply is transcribed with fillers kept (`verbatim`)
+and separately translated to English, so a Hindi answer runs through the existing
+English-only encoder unchanged. Point the page at a deployed backend with `?api=<url>`;
+without one, the speak panel reports the backend is offline and the written options still
+work. The three sample clips in `web/audio/` are synthesised with Sarvam TTS, not
+recordings of children.
+
+Disfluency and pause ratio are reported but deliberately not scored: a filler-heavy clip
+has a disfluency rate of 0.188 and double the pause ratio of the fluent version, and the
+classifier still returns Focused at 93% — the same label it gives the clean answer. No
+threshold for either measure has been validated on real classroom audio.
 
 **Real engine dashboard** (`web/dashboard.html`) — every chart and number computed by the actual Python pipeline and exported as a static artifact:
 
