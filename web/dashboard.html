@@ -76,7 +76,7 @@ body{background:#EEF2F7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
       via <span class="font-mono">scripts/export_dashboard_data.py</span> and exported as a static artifact —
       nothing here is simulated in the browser.
     </p>
-    <div id="meta-box" class="text-[10px] font-mono text-brand-textMuted bg-brand-bg border border-brand-border rounded-lg px-3 py-2">loading…</div>
+    <div id="meta-box" class="text-[12px] font-mono text-brand-textMuted bg-brand-bg border border-brand-border rounded-lg px-3 py-2">loading…</div>
   </section>
 
   <!-- HEADLINE STATS -->
@@ -86,12 +86,12 @@ body{background:#EEF2F7;font-family:'Plus Jakarta Sans',sans-serif;color:#1c1f1a
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="bg-white border border-brand-border rounded-2xl p-5">
       <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted mb-1">BAS Trajectories (per session)</h3>
-      <p class="text-[10px] text-brand-textMuted mb-3">Smoothed Behavioural Attention Score per interaction, first 6 sessions.</p>
+      <p class="text-[12px] text-brand-textMuted mb-3">Smoothed Behavioural Attention Score per interaction, first 6 sessions.</p>
       <canvas id="chart-bas" height="220"></canvas>
     </div>
     <div class="bg-white border border-brand-border rounded-2xl p-5">
       <h3 class="text-xs font-bold uppercase tracking-wider text-brand-textMuted mb-1">Reward Decomposition <span id="reward-session-label" class="font-mono normal-case"></span></h3>
-      <p class="text-[10px] text-brand-textMuted mb-3">R = performance + behaviour − cost (exact identity, invariant-tested). Bars stack components; line is total.</p>
+      <p class="text-[12px] text-brand-textMuted mb-3">R = performance + behaviour − cost (exact identity, invariant-tested). Bars stack components; line is total.</p>
       <canvas id="chart-reward" height="220"></canvas>
     </div>
   </section>
@@ -159,7 +159,7 @@ async function init(){
   ];
   document.getElementById('stat-cards').innerHTML = cards.map(([label,val])=>`
     <div class="bg-white border border-brand-border p-3 rounded-xl">
-      <span class="text-[10px] text-brand-textMuted block">${label}</span>
+      <span class="text-[12px] text-brand-textMuted block">${label}</span>
       <span class="text-lg font-bold font-mono text-brand-textDark">${val}</span>
     </div>`).join('');
 
@@ -209,11 +209,11 @@ async function init(){
   document.getElementById('decision-list').innerHTML = d.executed_decisions.length
     ? d.executed_decisions.map(e=>`
       <div class="bg-brand-bg border border-brand-border rounded-xl p-3">
-        <div class="flex justify-between text-[10px] text-brand-textMuted font-mono mb-1">
+        <div class="flex justify-between text-[12px] text-brand-textMuted font-mono mb-1">
           <span>${e.session_id} · #${e.interaction}</span>
           <span class="font-bold text-brand-accentGreenDark">${e.policy}</span>
         </div>
-        <p class="text-[11px] leading-relaxed">${e.reason}</p>
+        <p class="text-[12px] leading-relaxed">${e.reason}</p>
       </div>`).join('')
     : '<p class="text-brand-textMuted italic">No interventions executed in this run.</p>';
 
