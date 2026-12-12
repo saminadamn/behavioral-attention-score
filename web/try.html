@@ -95,7 +95,59 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
       <span class="w-7 h-7 shrink-0 rounded-full border-2 border-navy text-navy font-extrabold text-[13.5px] inline-flex items-center justify-center">i</span>
       <h2 class="text-navy font-bold text-[15px] tracking-wide">HOW THE ASSESSMENT WORKS</h2>
     </div>
-    <div class="p-4 overflow-x-auto">
+    <div class="md:hidden p-4">
+      <div class="flex gap-3">
+        <div class="flex flex-col items-center shrink-0">
+          <span class="w-8 h-8 rounded-full text-white font-extrabold text-[15px] inline-flex items-center justify-center" style="background:#FF9933">1</span>
+          <span class="w-[3px] flex-1 bg-line rounded-full my-1"></span>
+        </div>
+        <div class="pb-5">
+          <p class="font-extrabold text-[12px] tracking-widest mb-0.5" style="color:#FF9933">ANSWER</p>
+          <p class="text-[13.5px]">Choose an option or speak aloud</p><p class="text-[12px] text-muted">Hindi or English</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <div class="flex flex-col items-center shrink-0">
+          <span class="w-8 h-8 rounded-full text-white font-extrabold text-[15px] inline-flex items-center justify-center" style="background:#09306B">2</span>
+          <span class="w-[3px] flex-1 bg-line rounded-full my-1"></span>
+        </div>
+        <div class="pb-5">
+          <p class="font-extrabold text-[12px] tracking-widest mb-0.5" style="color:#09306B">MEASURE</p>
+          <p class="text-[13.5px]">7 numeric features</p><p class="text-[12px] text-muted">drift · time · length</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <div class="flex flex-col items-center shrink-0">
+          <span class="w-8 h-8 rounded-full text-white font-extrabold text-[15px] inline-flex items-center justify-center" style="background:#09306B">3</span>
+          <span class="w-[3px] flex-1 bg-line rounded-full my-1"></span>
+        </div>
+        <div class="pb-5">
+          <p class="font-extrabold text-[12px] tracking-widest mb-0.5" style="color:#09306B">LABEL</p>
+          <p class="text-[13.5px] font-bold text-[#138808]">Focused</p><p class="text-[13.5px] font-bold text-[#A86A00]">Distracted</p><p class="text-[13.5px] font-bold text-[#B22222]">Impulsive</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <div class="flex flex-col items-center shrink-0">
+          <span class="w-8 h-8 rounded-full text-white font-extrabold text-[15px] inline-flex items-center justify-center" style="background:#09306B">4</span>
+          <span class="w-[3px] flex-1 bg-line rounded-full my-1"></span>
+        </div>
+        <div class="pb-5">
+          <p class="font-extrabold text-[12px] tracking-widest mb-0.5" style="color:#09306B">ACCUMULATE</p>
+          <p class="text-[13.5px]">Each answer moves the score up or down</p><p class="text-[12px] text-muted">5 questions in a row</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <div class="flex flex-col items-center shrink-0">
+          <span class="w-8 h-8 rounded-full text-white font-extrabold text-[15px] inline-flex items-center justify-center" style="background:#138808">5</span>
+          
+        </div>
+        <div class="pb-0">
+          <p class="font-extrabold text-[12px] tracking-widest mb-0.5" style="color:#138808">REPORT</p>
+          <p class="text-[13.5px]">Final score and tier for the whole session</p><p class="text-[12px] text-muted">sustain · simplify · break</p>
+        </div>
+      </div>
+    </div>
+    <div class="hidden md:block p-4 overflow-x-auto">
       <svg viewBox="0 0 1150 168" class="w-full min-w-[920px]" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans">
   <line x1="115" y1="40" x2="1035" y2="40" stroke="#DCE5EF" stroke-width="3" stroke-linecap="round"/>
   <path d="M 225.0 34 L 231.0 40 L 225.0 46" fill="none" stroke="#A9B8CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -165,8 +217,8 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
     <div class="flex items-center gap-3 bg-navy px-4 py-3">
       <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">2</span>
       <h2 id="quiz-head" class="text-white font-bold text-[15px] tracking-wide">QUESTION 1 OF 5</h2>
-      <div id="quiz-dots" class="ml-auto flex items-center gap-1.5 pr-4"></div>
     </div>
+    <div id="quiz-dots" class="flex gap-1.5 px-4 pt-4"></div>
     <div class="p-4">
       <div id="question-box" class="bg-wash border-l-[6px] border-navy rounded-r-2xl p-4 mb-4"></div>
 
@@ -438,8 +490,14 @@ function shuffle(a){
 function dots(){
   document.getElementById('quiz-dots').innerHTML = quizQs.map((q, i) => {
     const t = turns[i];
-    const bg = t ? sc(t.state).c : (i === qIndex ? '#FF9933' : 'rgba(255,255,255,.35)');
-    return `<span class="w-3.5 h-3.5 rounded-full inline-block" style="background:${bg}"></span>`;
+    const bg = t ? sc(t.state).c : (i === qIndex ? '#FF9933' : '#DCE5EF');
+    const lab = t ? t.state : (i === qIndex ? 'NOW' : '');
+    const fg = t ? '#FFFFFF' : '#06214A';
+    return `<div class="flex-1">
+      <div class="h-2.5 rounded-full" style="background:${bg}"></div>
+      <div class="text-[12px] font-bold text-center mt-1" style="color:${t ? sc(t.state).c : '#4A5A6E'}">
+        Q${i+1}${lab ? ' \u00b7 ' + esc(lab) : ''}</div>
+    </div>`;
   }).join('');
 }
 
@@ -560,8 +618,10 @@ function runningStrip(){
         <div class="text-[12px] font-bold text-muted">Q${i+1}</div></div>`);
     }
   }
+  // "IMPULSIVE" will not shrink, so on a narrow screen the strip scrolls
+  // inside itself rather than pushing the whole page sideways
   return `<p class="text-[13.5px] font-bold text-muted mb-2">RUNNING SCORE &middot; starts at ${RULES.bas_initial}</p>
-          <div class="flex gap-2">${cells.join('')}</div>`;
+          <div class="overflow-x-auto"><div class="flex gap-2 min-w-[460px]">${cells.join('')}</div></div>`;
 }
 
 function nextQuestion(){
