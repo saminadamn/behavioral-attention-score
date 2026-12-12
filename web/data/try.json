@@ -1,8 +1,55 @@
 {
+ "engine_rules": {
+  "reward_matrix": {
+   "Focused": {
+    "Focused": 10.0,
+    "Distracted": -6.0,
+    "Impulsive": -8.0
+   },
+   "Distracted": {
+    "Focused": 8.0,
+    "Distracted": -4.0,
+    "Impulsive": 0.0
+   },
+   "Impulsive": {
+    "Focused": 8.0,
+    "Distracted": 0.0,
+    "Impulsive": -5.0
+   },
+   "START": {
+    "Focused": 5.0,
+    "Distracted": -2.0,
+    "Impulsive": -3.0
+   }
+  },
+  "min_confidence": 0.5,
+  "bas_initial": 50.0,
+  "bas_min": 0.0,
+  "bas_max": 100.0,
+  "ma_window": 5,
+  "tiers": [
+   [
+    75,
+    "SUSTAIN"
+   ],
+   [
+    50,
+    "ENCOURAGE"
+   ],
+   [
+    25,
+    "SIMPLIFY"
+   ],
+   [
+    null,
+    "BREAK"
+   ]
+  ]
+ },
  "meta": {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "engine": "ADHD-behavioral-attention-score",
-  "engine_commit": "cec84ef",
+  "engine_commit": "7a1fcf1",
   "embedding_model": "all-MiniLM-L6-v2",
   "note": "Precomputed with the live FastAPI classifier, not approximated in the browser. Regenerate with backend/scripts/export_try_data.py."
  },
@@ -466,6 +513,272 @@
        "repetition_score": 0.0
       }
      ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Plants need water and water and sun and water and sun to grow up.",
+     "latency": 5.2,
+     "attention_state": "Focused",
+     "confidence": 0.8537,
+     "reward": 4.27,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 14,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.23,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.7387,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.1918,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.4286,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Plants need water and water and sun and water and sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.8537,
+       "engagement_score": 0.7387,
+       "completeness_score": 1.0,
+       "repetition_score": 0.4286
+      },
+      {
+       "n_fillers": 1,
+       "text": "Plants need water and water and sun um, and water and sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.8587,
+       "engagement_score": 0.74,
+       "completeness_score": 1.0,
+       "repetition_score": 0.4
+      },
+      {
+       "n_fillers": 2,
+       "text": "Plants need water and um, water and sun and uh, water and sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.8644,
+       "engagement_score": 0.7361,
+       "completeness_score": 1.0,
+       "repetition_score": 0.375
+      },
+      {
+       "n_fillers": 3,
+       "text": "Plants need water um, and water and uh, sun and water like, and sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.868,
+       "engagement_score": 0.7383,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3529
+      },
+      {
+       "n_fillers": 4,
+       "text": "Plants need um, water and uh, water and like, sun and you know, water and sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.8698,
+       "engagement_score": 0.7592,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3158
+      },
+      {
+       "n_fillers": 5,
+       "text": "Plants need um, water and uh, water and like, sun and you know, water and er, sun to grow up.",
+       "attention_state": "Focused",
+       "confidence": 0.8724,
+       "engagement_score": 0.7603,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Plants need sunlight and water and also they need the",
+     "latency": 8.0,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 10,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.2717,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6213,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3061,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.2,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Plants need sunlight and water and also they need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6213,
+       "completeness_score": 0.1,
+       "repetition_score": 0.2
+      },
+      {
+       "n_fillers": 1,
+       "text": "Plants need sunlight and water um, and also they need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6193,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1818
+      },
+      {
+       "n_fillers": 2,
+       "text": "Plants need sunlight um, and water and uh, also they need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6291,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1667
+      },
+      {
+       "n_fillers": 3,
+       "text": "Plants need um, sunlight and uh, water and like, also they need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6456,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1538
+      },
+      {
+       "n_fillers": 4,
+       "text": "Plants need um, sunlight and uh, water and like, also they you know, need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6427,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1333
+      },
+      {
+       "n_fillers": 5,
+       "text": "Plants um, need uh, sunlight like, and you know, water er, and also they need the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6262,
+       "completeness_score": 0.1,
+       "repetition_score": 0.125
+      }
+     ]
     }
    ]
   },
@@ -873,6 +1186,272 @@
        "repetition_score": 0.0
       }
      ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Seven seven seven times six six is forty two forty two.",
+     "latency": 4.4,
+     "attention_state": "Focused",
+     "confidence": 0.8767,
+     "reward": 4.38,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 11,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.3622,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6956,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.1592,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.3636,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Seven seven seven times six six is forty two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8767,
+       "engagement_score": 0.6956,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3636
+      },
+      {
+       "n_fillers": 1,
+       "text": "Seven seven seven times six um, six is forty two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8794,
+       "engagement_score": 0.7071,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3333
+      },
+      {
+       "n_fillers": 2,
+       "text": "Seven seven seven um, times six six uh, is forty two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8879,
+       "engagement_score": 0.6926,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3077
+      },
+      {
+       "n_fillers": 3,
+       "text": "Seven seven um, seven times uh, six six like, is forty two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8874,
+       "engagement_score": 0.7114,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2857
+      },
+      {
+       "n_fillers": 4,
+       "text": "Seven seven um, seven times uh, six six like, is forty you know, two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8922,
+       "engagement_score": 0.7187,
+       "completeness_score": 1.0,
+       "repetition_score": 0.25
+      },
+      {
+       "n_fillers": 5,
+       "text": "Seven um, seven uh, seven like, times you know, six er, six is forty two forty two.",
+       "attention_state": "Focused",
+       "confidence": 0.8926,
+       "engagement_score": 0.7281,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2353
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Six sevens are, let me think, six sevens are forty and",
+     "latency": 9.5,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 11,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.2911,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6163,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3673,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.1818,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Six sevens are, let me think, six sevens are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6163,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1818
+      },
+      {
+       "n_fillers": 1,
+       "text": "Six sevens are, let me um, think, six sevens are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6264,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1667
+      },
+      {
+       "n_fillers": 2,
+       "text": "Six sevens are, um, let me think, uh, six sevens are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6279,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1538
+      },
+      {
+       "n_fillers": 3,
+       "text": "Six sevens um, are, let uh, me think, like, six sevens are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6277,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1429
+      },
+      {
+       "n_fillers": 4,
+       "text": "Six sevens um, are, let uh, me think, like, six sevens you know, are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6262,
+       "completeness_score": 0.1,
+       "repetition_score": 0.125
+      },
+      {
+       "n_fillers": 5,
+       "text": "Six um, sevens uh, are, like, let you know, me er, think, six sevens are forty and",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6242,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1176
+      }
+     ]
     }
    ]
   },
@@ -1277,6 +1856,272 @@
        "confidence": 0.7838,
        "engagement_score": 0.4943,
        "completeness_score": 0.5,
+       "repetition_score": 0.2
+      }
+     ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "A noun is a name, a naming name, a name word, a naming word.",
+     "latency": 5.0,
+     "attention_state": "Focused",
+     "confidence": 0.8504,
+     "reward": 4.25,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 14,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.1964,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.7522,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.1837,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.4286,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "A noun is a name, a naming name, a name word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8504,
+       "engagement_score": 0.7522,
+       "completeness_score": 1.0,
+       "repetition_score": 0.4286
+      },
+      {
+       "n_fillers": 1,
+       "text": "A noun is a name, a naming um, name, a name word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8558,
+       "engagement_score": 0.7516,
+       "completeness_score": 1.0,
+       "repetition_score": 0.4
+      },
+      {
+       "n_fillers": 2,
+       "text": "A noun is a um, name, a naming name, uh, a name word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8613,
+       "engagement_score": 0.7487,
+       "completeness_score": 1.0,
+       "repetition_score": 0.375
+      },
+      {
+       "n_fillers": 3,
+       "text": "A noun is um, a name, a uh, naming name, a like, name word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8692,
+       "engagement_score": 0.7333,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3529
+      },
+      {
+       "n_fillers": 4,
+       "text": "A noun um, is a uh, name, a like, naming name, you know, a name word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8804,
+       "engagement_score": 0.7166,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3158
+      },
+      {
+       "n_fillers": 5,
+       "text": "A noun um, is a uh, name, a like, naming name, you know, a name er, word, a naming word.",
+       "attention_state": "Focused",
+       "confidence": 0.8841,
+       "engagement_score": 0.7138,
+       "completeness_score": 1.0,
+       "repetition_score": 0.3
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "A noun is a word that names a person or a place or the",
+     "latency": 8.4,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 14,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.2416,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6205,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3224,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.2857,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "A noun is a word that names a person or a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6205,
+       "completeness_score": 0.1,
+       "repetition_score": 0.2857
+      },
+      {
+       "n_fillers": 1,
+       "text": "A noun is a word that names um, a person or a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.609,
+       "completeness_score": 0.1,
+       "repetition_score": 0.2667
+      },
+      {
+       "n_fillers": 2,
+       "text": "A noun is a um, word that names a uh, person or a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6105,
+       "completeness_score": 0.1,
+       "repetition_score": 0.25
+      },
+      {
+       "n_fillers": 3,
+       "text": "A noun is um, a word that uh, names a person like, or a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6082,
+       "completeness_score": 0.1,
+       "repetition_score": 0.2353
+      },
+      {
+       "n_fillers": 4,
+       "text": "A noun um, is a uh, word that like, names a you know, person or a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5956,
+       "completeness_score": 0.1,
+       "repetition_score": 0.2105
+      },
+      {
+       "n_fillers": 5,
+       "text": "A noun um, is a uh, word that like, names a you know, person or er, a place or the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5953,
+       "completeness_score": 0.1,
        "repetition_score": 0.2
       }
      ]
@@ -1687,6 +2532,272 @@
        "repetition_score": 0.0
       }
      ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Plants make food, they make food from sunlight, sunlight makes the food, and the food is made in the leaf.",
+     "latency": 8.0,
+     "attention_state": "Focused",
+     "confidence": 0.9096,
+     "reward": 4.55,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 20,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.5206,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6493,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3061,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.25,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Plants make food, they make food from sunlight, sunlight makes the food, and the food is made in the leaf.",
+       "attention_state": "Focused",
+       "confidence": 0.9096,
+       "engagement_score": 0.6493,
+       "completeness_score": 1.0,
+       "repetition_score": 0.25
+      },
+      {
+       "n_fillers": 1,
+       "text": "Plants make food, they make food from sunlight, sunlight makes um, the food, and the food is made in the leaf.",
+       "attention_state": "Focused",
+       "confidence": 0.9717,
+       "engagement_score": 0.7095,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2381
+      },
+      {
+       "n_fillers": 2,
+       "text": "Plants make food, they make food um, from sunlight, sunlight makes the food, uh, and the food is made in the leaf.",
+       "attention_state": "Focused",
+       "confidence": 0.9725,
+       "engagement_score": 0.7144,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2273
+      },
+      {
+       "n_fillers": 3,
+       "text": "Plants make food, they make um, food from sunlight, sunlight makes uh, the food, and the food like, is made in the leaf.",
+       "attention_state": "Focused",
+       "confidence": 0.9764,
+       "engagement_score": 0.7062,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2174
+      },
+      {
+       "n_fillers": 4,
+       "text": "Plants make food, they um, make food from sunlight, uh, sunlight makes the food, like, and the food is you know, made in the leaf.",
+       "attention_state": "Focused",
+       "confidence": 0.98,
+       "engagement_score": 0.7052,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2
+      },
+      {
+       "n_fillers": 5,
+       "text": "Plants make food, um, they make food uh, from sunlight, sunlight like, makes the food, you know, and the food er, is made in the leaf.",
+       "attention_state": "Distracted",
+       "confidence": 0.5018,
+       "engagement_score": 0.7057,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1923
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Photosynthesis is when the plant takes in carbon dioxide and water and then it uses the",
+     "latency": 11.0,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 16,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.2388,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6457,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.4286,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.125,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Photosynthesis is when the plant takes in carbon dioxide and water and then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6457,
+       "completeness_score": 0.1,
+       "repetition_score": 0.125
+      },
+      {
+       "n_fillers": 1,
+       "text": "Photosynthesis is when the plant takes in carbon um, dioxide and water and then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6491,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1176
+      },
+      {
+       "n_fillers": 2,
+       "text": "Photosynthesis is when the plant um, takes in carbon dioxide and uh, water and then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6439,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1111
+      },
+      {
+       "n_fillers": 3,
+       "text": "Photosynthesis is when the um, plant takes in carbon uh, dioxide and water and like, then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6424,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1053
+      },
+      {
+       "n_fillers": 4,
+       "text": "Photosynthesis is when um, the plant takes uh, in carbon dioxide like, and water and you know, then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.7051,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0952
+      },
+      {
+       "n_fillers": 5,
+       "text": "Photosynthesis is um, when the uh, plant takes like, in carbon you know, dioxide and er, water and then it uses the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.7042,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0909
+      }
+     ]
     }
    ]
   },
@@ -2092,6 +3203,272 @@
        "engagement_score": 0.4073,
        "completeness_score": 0.5,
        "repetition_score": 0.0
+      }
+     ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Twenty five percent off, so off twenty five percent, which is off a hundred, a hundred off.",
+     "latency": 7.2,
+     "attention_state": "Distracted",
+     "confidence": 0.5924,
+     "reward": -1.18,
+     "tier": "SIMPLIFY",
+     "intervention": "Switch to a concrete, hands-on or visual task variant. Connect content to something personally relevant to the student.",
+     "rationale": "Low-moderate BAS with Distracted state indicates dual attentional and motivational dysregulation. Concrete stimuli provide stronger bottom-up attentional capture.",
+     "response_length": 17,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.6116,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": true
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6151,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.2735,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.2353,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Twenty five percent off, so off twenty five percent, which is off a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.5924,
+       "engagement_score": 0.6151,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2353
+      },
+      {
+       "n_fillers": 1,
+       "text": "Twenty five percent off, so off twenty five um, percent, which is off a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.6213,
+       "engagement_score": 0.6093,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2222
+      },
+      {
+       "n_fillers": 2,
+       "text": "Twenty five percent off, so um, off twenty five percent, which uh, is off a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.6446,
+       "engagement_score": 0.6049,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2105
+      },
+      {
+       "n_fillers": 3,
+       "text": "Twenty five percent off, um, so off twenty five uh, percent, which is off like, a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.6923,
+       "engagement_score": 0.5937,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2
+      },
+      {
+       "n_fillers": 4,
+       "text": "Twenty five percent um, off, so off uh, twenty five percent, like, which is off you know, a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.751,
+       "engagement_score": 0.6408,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1818
+      },
+      {
+       "n_fillers": 5,
+       "text": "Twenty five um, percent off, uh, so off like, twenty five you know, percent, which er, is off a hundred, a hundred off.",
+       "attention_state": "Distracted",
+       "confidence": 0.7332,
+       "engagement_score": 0.6467,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1739
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Twenty five percent of four hundred is one hundred, so you subtract that from the",
+     "latency": 10.5,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 15,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.5492,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.5403,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.4082,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.0,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Twenty five percent of four hundred is one hundred, so you subtract that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5403,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 1,
+       "text": "Twenty five percent of four hundred is um, one hundred, so you subtract that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5321,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 2,
+       "text": "Twenty five percent of four um, hundred is one hundred, so uh, you subtract that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5182,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 3,
+       "text": "Twenty five percent um, of four hundred uh, is one hundred, like, so you subtract that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5226,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 4,
+       "text": "Twenty five percent um, of four hundred uh, is one hundred, like, so you subtract you know, that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5021,
+       "completeness_score": 0.1,
+       "repetition_score": 0.05
+      },
+      {
+       "n_fillers": 5,
+       "text": "Twenty five um, percent of uh, four hundred like, is one you know, hundred, so er, you subtract that from the",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5633,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0476
       }
      ]
     }
@@ -2501,6 +3878,272 @@
        "repetition_score": 0.0
       }
      ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "For water, because water, people need water, rivers have water, so water.",
+     "latency": 6.8,
+     "attention_state": "Focused",
+     "confidence": 0.9104,
+     "reward": 4.55,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 12,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.529,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6459,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.2571,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.25,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "For water, because water, people need water, rivers have water, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9104,
+       "engagement_score": 0.6459,
+       "completeness_score": 1.0,
+       "repetition_score": 0.25
+      },
+      {
+       "n_fillers": 1,
+       "text": "For water, because water, people need um, water, rivers have water, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9136,
+       "engagement_score": 0.6474,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2308
+      },
+      {
+       "n_fillers": 2,
+       "text": "For water, because water, um, people need water, rivers uh, have water, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9164,
+       "engagement_score": 0.6485,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2143
+      },
+      {
+       "n_fillers": 3,
+       "text": "For water, because um, water, people need uh, water, rivers have like, water, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9162,
+       "engagement_score": 0.6605,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2
+      },
+      {
+       "n_fillers": 4,
+       "text": "For water, um, because water, uh, people need like, water, rivers you know, have water, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9207,
+       "engagement_score": 0.6596,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1765
+      },
+      {
+       "n_fillers": 5,
+       "text": "For water, um, because water, uh, people need like, water, rivers you know, have water, er, so water.",
+       "attention_state": "Focused",
+       "confidence": 0.9219,
+       "engagement_score": 0.6623,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1667
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Rivers gave them water for drinking and for crops, and the soil near the river was",
+     "latency": 11.5,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 16,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.3436,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.5944,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.449,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.1875,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.1,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Rivers gave them water for drinking and for crops, and the soil near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5944,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1875
+      },
+      {
+       "n_fillers": 1,
+       "text": "Rivers gave them water for drinking and for um, crops, and the soil near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5969,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1765
+      },
+      {
+       "n_fillers": 2,
+       "text": "Rivers gave them water for um, drinking and for crops, and uh, the soil near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5937,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1667
+      },
+      {
+       "n_fillers": 3,
+       "text": "Rivers gave them water um, for drinking and for uh, crops, and the soil like, near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6004,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1579
+      },
+      {
+       "n_fillers": 4,
+       "text": "Rivers gave them um, water for drinking uh, and for crops, like, and the soil you know, near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.659,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1429
+      },
+      {
+       "n_fillers": 5,
+       "text": "Rivers gave um, them water uh, for drinking like, and for you know, crops, and er, the soil near the river was",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6556,
+       "completeness_score": 0.1,
+       "repetition_score": 0.1364
+      }
+     ]
     }
    ]
   },
@@ -2906,6 +4549,272 @@
        "engagement_score": 0.4548,
        "completeness_score": 0.5,
        "repetition_score": 0.0
+      }
+     ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Velocity is zero, zero velocity, and acceleration is gravity, gravity is the acceleration, so gravity.",
+     "latency": 9.0,
+     "attention_state": "Focused",
+     "confidence": 0.9227,
+     "reward": 4.61,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 15,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.4777,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6839,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3469,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.1333,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Velocity is zero, zero velocity, and acceleration is gravity, gravity is the acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9227,
+       "engagement_score": 0.6839,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1333
+      },
+      {
+       "n_fillers": 1,
+       "text": "Velocity is zero, zero velocity, and acceleration um, is gravity, gravity is the acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9233,
+       "engagement_score": 0.6884,
+       "completeness_score": 1.0,
+       "repetition_score": 0.125
+      },
+      {
+       "n_fillers": 2,
+       "text": "Velocity is zero, zero velocity, um, and acceleration is gravity, gravity uh, is the acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9262,
+       "engagement_score": 0.6822,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1176
+      },
+      {
+       "n_fillers": 3,
+       "text": "Velocity is zero, um, zero velocity, and uh, acceleration is gravity, like, gravity is the acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9282,
+       "engagement_score": 0.6791,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1111
+      },
+      {
+       "n_fillers": 4,
+       "text": "Velocity is zero, um, zero velocity, and uh, acceleration is gravity, like, gravity is the you know, acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9308,
+       "engagement_score": 0.6767,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1
+      },
+      {
+       "n_fillers": 5,
+       "text": "Velocity is um, zero, zero uh, velocity, and like, acceleration is you know, gravity, gravity er, is the acceleration, so gravity.",
+       "attention_state": "Focused",
+       "confidence": 0.9913,
+       "engagement_score": 0.7384,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0952
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "At the top the velocity is zero because it stops for an instant, but the acceleration is still",
+     "latency": 13.0,
+     "attention_state": "Focused",
+     "confidence": 0.8417,
+     "reward": 4.21,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 18,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.4673,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6081,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.5102,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.5,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.1667,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.25,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "At the top the velocity is zero because it stops for an instant, but the acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.8417,
+       "engagement_score": 0.6081,
+       "completeness_score": 0.5,
+       "repetition_score": 0.1667
+      },
+      {
+       "n_fillers": 1,
+       "text": "At the top the velocity is zero because it um, stops for an instant, but the acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.841,
+       "engagement_score": 0.6174,
+       "completeness_score": 0.5,
+       "repetition_score": 0.1579
+      },
+      {
+       "n_fillers": 2,
+       "text": "At the top the velocity is um, zero because it stops for an uh, instant, but the acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.8437,
+       "engagement_score": 0.6125,
+       "completeness_score": 0.5,
+       "repetition_score": 0.15
+      },
+      {
+       "n_fillers": 3,
+       "text": "At the top the um, velocity is zero because uh, it stops for an like, instant, but the acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.9038,
+       "engagement_score": 0.6775,
+       "completeness_score": 0.5,
+       "repetition_score": 0.1429
+      },
+      {
+       "n_fillers": 4,
+       "text": "At the top um, the velocity is uh, zero because it like, stops for an you know, instant, but the acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.9067,
+       "engagement_score": 0.6752,
+       "completeness_score": 0.5,
+       "repetition_score": 0.1304
+      },
+      {
+       "n_fillers": 5,
+       "text": "At the top um, the velocity is uh, zero because it like, stops for an you know, instant, but the er, acceleration is still",
+       "attention_state": "Focused",
+       "confidence": 0.9077,
+       "engagement_score": 0.6752,
+       "completeness_score": 0.5,
+       "repetition_score": 0.125
       }
      ]
     }
@@ -3315,6 +5224,272 @@
        "repetition_score": 0.0
       }
      ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Agriculture, mostly agriculture, because agriculture uses antibiotics, lots of antibiotics in agriculture.",
+     "latency": 10.0,
+     "attention_state": "Focused",
+     "confidence": 0.9359,
+     "reward": 4.68,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 12,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.5347,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6686,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.3878,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.0833,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.5,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Agriculture, mostly agriculture, because agriculture uses antibiotics, lots of antibiotics in agriculture.",
+       "attention_state": "Focused",
+       "confidence": 0.9359,
+       "engagement_score": 0.6686,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0833
+      },
+      {
+       "n_fillers": 1,
+       "text": "Agriculture, mostly agriculture, because agriculture uses um, antibiotics, lots of antibiotics in agriculture.",
+       "attention_state": "Distracted",
+       "confidence": 0.5258,
+       "engagement_score": 0.6566,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0769
+      },
+      {
+       "n_fillers": 2,
+       "text": "Agriculture, mostly agriculture, because um, agriculture uses antibiotics, lots uh, of antibiotics in agriculture.",
+       "attention_state": "Focused",
+       "confidence": 0.9333,
+       "engagement_score": 0.6886,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0714
+      },
+      {
+       "n_fillers": 3,
+       "text": "Agriculture, mostly agriculture, um, because agriculture uses uh, antibiotics, lots of like, antibiotics in agriculture.",
+       "attention_state": "Focused",
+       "confidence": 0.9379,
+       "engagement_score": 0.6732,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0667
+      },
+      {
+       "n_fillers": 4,
+       "text": "Agriculture, mostly um, agriculture, because uh, agriculture uses like, antibiotics, lots you know, of antibiotics in agriculture.",
+       "attention_state": "Focused",
+       "confidence": 0.94,
+       "engagement_score": 0.671,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0588
+      },
+      {
+       "n_fillers": 5,
+       "text": "Agriculture, mostly um, agriculture, because uh, agriculture uses like, antibiotics, lots you know, of antibiotics er, in agriculture.",
+       "attention_state": "Distracted",
+       "confidence": 0.5153,
+       "engagement_score": 0.6626,
+       "completeness_score": 1.0,
+       "repetition_score": 0.0556
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Both matter, but agricultural use is larger in volume because most antibiotics produced are given to",
+     "latency": 14.0,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 16,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.375,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.61,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.551,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.0,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.25,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Both matter, but agricultural use is larger in volume because most antibiotics produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.61,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 1,
+       "text": "Both matter, but agricultural use is larger in um, volume because most antibiotics produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5909,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 2,
+       "text": "Both matter, but agricultural use um, is larger in volume because uh, most antibiotics produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5912,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 3,
+       "text": "Both matter, but agricultural um, use is larger in uh, volume because most antibiotics like, produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.587,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 4,
+       "text": "Both matter, but um, agricultural use is uh, larger in volume like, because most antibiotics you know, produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6461,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 5,
+       "text": "Both matter, um, but agricultural uh, use is like, larger in you know, volume because er, most antibiotics produced are given to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6309,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      }
+     ]
     }
    ]
   },
@@ -3719,6 +5894,272 @@
        "confidence": 0.8464,
        "engagement_score": 0.5182,
        "completeness_score": 0.5,
+       "repetition_score": 0.0
+      }
+     ]
+    },
+    {
+     "kind": "repetitive",
+     "text": "Borrowing falls, falls a lot, investment falls, and employment falls, everything falls because rates rose.",
+     "latency": 11.0,
+     "attention_state": "Focused",
+     "confidence": 0.9146,
+     "reward": 4.57,
+     "tier": "ENCOURAGE",
+     "intervention": "Affirm the student's effort explicitly ('You explained that really clearly') and maintain the current task without reducing difficulty.",
+     "rationale": "Moderate BAS with Focused state is stable but fragile. Explicit effort-attribution praise strengthens the internal reward signal and reduces BAS drift risk.",
+     "response_length": 15,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.4965,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.6664,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.4286,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 1.0,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.2,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.6,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Borrowing falls, falls a lot, investment falls, and employment falls, everything falls because rates rose.",
+       "attention_state": "Focused",
+       "confidence": 0.9146,
+       "engagement_score": 0.6664,
+       "completeness_score": 1.0,
+       "repetition_score": 0.2
+      },
+      {
+       "n_fillers": 1,
+       "text": "Borrowing falls, falls a lot, investment falls, um, and employment falls, everything falls because rates rose.",
+       "attention_state": "Focused",
+       "confidence": 0.9183,
+       "engagement_score": 0.6614,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1875
+      },
+      {
+       "n_fillers": 2,
+       "text": "Borrowing falls, falls a lot, um, investment falls, and employment falls, uh, everything falls because rates rose.",
+       "attention_state": "Focused",
+       "confidence": 0.9197,
+       "engagement_score": 0.6638,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1765
+      },
+      {
+       "n_fillers": 3,
+       "text": "Borrowing falls, falls um, a lot, investment uh, falls, and employment like, falls, everything falls because rates rose.",
+       "attention_state": "Focused",
+       "confidence": 0.9241,
+       "engagement_score": 0.6533,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1667
+      },
+      {
+       "n_fillers": 4,
+       "text": "Borrowing falls, falls um, a lot, investment uh, falls, and employment like, falls, everything falls you know, because rates rose.",
+       "attention_state": "Distracted",
+       "confidence": 0.5183,
+       "engagement_score": 0.6476,
+       "completeness_score": 1.0,
+       "repetition_score": 0.15
+      },
+      {
+       "n_fillers": 5,
+       "text": "Borrowing falls, um, falls a uh, lot, investment like, falls, and you know, employment falls, er, everything falls because rates rose.",
+       "attention_state": "Focused",
+       "confidence": 0.9871,
+       "engagement_score": 0.7193,
+       "completeness_score": 1.0,
+       "repetition_score": 0.1429
+      }
+     ]
+    },
+    {
+     "kind": "incomplete",
+     "text": "Higher rates make borrowing dearer, so firms invest less, and when investment slows employment tends to",
+     "latency": 15.0,
+     "attention_state": "Impulsive",
+     "confidence": 0.9,
+     "reward": -2.7,
+     "tier": "SIMPLIFY",
+     "intervention": "Shift to a structured fill-in-the-blank format. Reduce open response requirements to lower frustration and impulsive error rate.",
+     "rationale": "Low-moderate BAS with Impulsive state reflects compensatory impulsive responses driven by low reward availability. Structured tasks reduce response ambiguity and inhibitory demand.",
+     "response_length": 16,
+     "bars": [
+      {
+       "key": "topic_shift_score",
+       "label": "Topic shift",
+       "hint": "how far the reply drifts from the question",
+       "value": 0.453,
+       "threshold": 0.55,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "engagement_score",
+       "label": "Engagement",
+       "hint": "blend of length, topic, completeness, repetition",
+       "value": 0.5788,
+       "threshold": 0.45,
+       "rule": "below → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "latency_score",
+       "label": "Latency",
+       "hint": "response time, normalised 0.5s–25s",
+       "value": 0.5918,
+       "threshold": 0.6,
+       "rule": "above → Distracted",
+       "crossed": false
+      },
+      {
+       "key": "prematurity_score",
+       "label": "Prematurity",
+       "hint": "how much faster than the question warranted",
+       "value": 0.0,
+       "threshold": 0.65,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "completeness_score",
+       "label": "Completeness",
+       "hint": "does the reply finish its thought",
+       "value": 0.1,
+       "threshold": 0.3,
+       "rule": "below → Impulsive",
+       "crossed": true
+      },
+      {
+       "key": "repetition_score",
+       "label": "Repetition",
+       "hint": "repeated words or repeated sub-words",
+       "value": 0.0,
+       "threshold": 0.5,
+       "rule": "above → Impulsive",
+       "crossed": false
+      },
+      {
+       "key": "sentiment",
+       "label": "Sentiment",
+       "hint": "polarity, −1 to +1 (not used by the rules)",
+       "value": 0.0417,
+       "threshold": null,
+       "rule": null,
+       "crossed": false
+      }
+     ],
+     "sweep": [
+      {
+       "n_fillers": 0,
+       "text": "Higher rates make borrowing dearer, so firms invest less, and when investment slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5788,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 1,
+       "text": "Higher rates make borrowing dearer, so firms invest um, less, and when investment slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5752,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 2,
+       "text": "Higher rates make borrowing dearer, um, so firms invest less, and uh, when investment slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.5815,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 3,
+       "text": "Higher rates make borrowing um, dearer, so firms invest uh, less, and when investment like, slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.573,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 4,
+       "text": "Higher rates make um, borrowing dearer, so uh, firms invest less, like, and when investment you know, slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6295,
+       "completeness_score": 0.1,
+       "repetition_score": 0.0
+      },
+      {
+       "n_fillers": 5,
+       "text": "Higher rates um, make borrowing uh, dearer, so like, firms invest you know, less, and er, when investment slows employment tends to",
+       "attention_state": "Impulsive",
+       "confidence": 0.9,
+       "engagement_score": 0.6305,
+       "completeness_score": 0.1,
        "repetition_score": 0.0
       }
      ]

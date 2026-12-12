@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAS Try It // Classify a Classroom Answer</title>
+<title>BAS Try It // Five-Question Attention Assessment</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -59,7 +59,7 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
         <p class="font-deva text-[17px] md:text-[19px] font-semibold text-ink leading-tight">व्यवहार आधारित ध्यान स्कोर</p>
       </div>
       <div class="hidden lg:block text-right">
-        <div class="inline-block bg-india text-white text-[13px] font-bold px-3 py-1.5">LIVE ENGINE OUTPUT</div>
+        <div class="inline-block bg-india text-white text-[13px] font-bold px-3 py-1.5 rounded-full">LIVE ENGINE OUTPUT</div>
         <p id="meta-line" class="font-mono text-[11.5px] text-muted mt-1.5">loading…</p>
       </div>
     </div>
@@ -71,7 +71,7 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
       <a href="dashboard.html"       class="px-4 py-2.5 text-white/85 hover:bg-navyDark">Dashboard</a>
       <a href="validation.html"      class="px-4 py-2.5 text-white/85 hover:bg-navyDark">Validation</a>
       <a href="experimental_rl.html" class="px-4 py-2.5 text-white/85 hover:bg-navyDark">Experimental RL</a>
-      <span class="px-4 py-2.5 bg-saffron text-navyDark font-bold">Try It</span>
+      <span class="px-4 py-2.5 bg-saffron text-navyDark font-bold rounded-t-xl">Try It</span>
     </div>
   </nav>
 </header>
@@ -79,7 +79,7 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
 <!-- ADVISORY -->
 <div class="bg-[#FFF4E0] border-b-2 border-saffron">
   <div class="max-w-[1180px] mx-auto px-4 py-2.5 flex items-center gap-3 text-[14px]">
-    <span class="bg-alert text-white font-bold px-2.5 py-1 shrink-0">ADVISORY</span>
+    <span class="bg-alert text-white font-bold px-3 py-1 rounded-full shrink-0">ADVISORY</span>
     <p class="font-semibold text-ink">
       Research demonstration on synthetic data. <span class="text-alert">Not a diagnostic tool.</span>
       No data from real children is used anywhere on this page.
@@ -90,10 +90,10 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
 <main class="flex-1 max-w-[1180px] w-full mx-auto px-4 py-6 space-y-6">
 
   <!-- HOW IT WORKS -->
-  <section class="bg-panel border-2 border-line">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">i</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">HOW ONE ANSWER IS SCORED</h2>
+  <section class="bg-panel border border-line rounded-2xl shadow-sm overflow-hidden">
+    <div class="flex items-center gap-3 bg-navy px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">i</span>
+      <h2 class="text-white font-bold text-[15px] tracking-wide">HOW THE ASSESSMENT WORKS</h2>
     </div>
     <div class="p-4 overflow-x-auto">
       <svg viewBox="0 0 1150 132" class="w-full min-w-[920px]" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans">
@@ -104,10 +104,10 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
         </defs>
         <g>
           <rect x="4" y="20" width="200" height="92" fill="#FFF1DE" stroke="#FF9933" stroke-width="2.5"/>
-          <text x="104" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#8A4B00">1 &#183; INPUT</text>
-          <text x="104" y="66" text-anchor="middle" font-size="13.5" fill="#16202E">Question + Answer</text>
-          <text x="104" y="86" text-anchor="middle" font-size="13.5" fill="#16202E">+ Response time</text>
-          <text x="104" y="104" text-anchor="middle" font-size="12" fill="#4A5A6E">nothing else is seen</text>
+          <text x="104" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#8A4B00">1 &#183; ANSWER</text>
+          <text x="104" y="67" text-anchor="middle" font-size="13.5" fill="#16202E">Choose an option</text>
+          <text x="104" y="87" text-anchor="middle" font-size="13.5" fill="#16202E">or speak aloud</text>
+          <text x="104" y="105" text-anchor="middle" font-size="12" fill="#4A5A6E">Hindi or English</text>
         </g>
         <line x1="208" y1="66" x2="232" y2="66" stroke="#09306B" stroke-width="2.5" marker-end="url(#ar)"/>
         <g>
@@ -120,25 +120,25 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
         <line x1="440" y1="66" x2="464" y2="66" stroke="#09306B" stroke-width="2.5" marker-end="url(#ar)"/>
         <g>
           <rect x="468" y="20" width="200" height="92" fill="#E8EEF7" stroke="#09306B" stroke-width="2.5"/>
-          <text x="568" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#09306B">3 &#183; COMPARE</text>
-          <text x="568" y="68" text-anchor="middle" font-size="13.5" fill="#16202E">Each value against</text>
-          <text x="568" y="86" text-anchor="middle" font-size="13.5" fill="#16202E">a fixed threshold</text>
-          <text x="568" y="104" text-anchor="middle" font-size="12" fill="#4A5A6E">plain rules, no black box</text>
+          <text x="568" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#09306B">3 &#183; LABEL</text>
+          <text x="568" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#138808">Focused</text>
+          <text x="568" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#A86A00">Distracted</text>
+          <text x="568" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#B22222">Impulsive</text>
         </g>
         <line x1="672" y1="66" x2="696" y2="66" stroke="#09306B" stroke-width="2.5" marker-end="url(#ar)"/>
         <g>
           <rect x="700" y="20" width="200" height="92" fill="#E8EEF7" stroke="#09306B" stroke-width="2.5"/>
-          <text x="800" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#09306B">4 &#183; LABEL</text>
-          <text x="800" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#138808">Focused</text>
-          <text x="800" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#A86A00">Distracted</text>
-          <text x="800" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#B22222">Impulsive</text>
+          <text x="800" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#09306B">4 &#183; ACCUMULATE</text>
+          <text x="800" y="68" text-anchor="middle" font-size="13.5" fill="#16202E">Each answer moves</text>
+          <text x="800" y="88" text-anchor="middle" font-size="13.5" fill="#16202E">the score up or down</text>
+          <text x="800" y="106" text-anchor="middle" font-size="12" fill="#4A5A6E">5 questions in a row</text>
         </g>
         <line x1="904" y1="66" x2="928" y2="66" stroke="#09306B" stroke-width="2.5" marker-end="url(#ar)"/>
         <g>
           <rect x="932" y="20" width="214" height="92" fill="#E6F4E2" stroke="#138808" stroke-width="2.5"/>
-          <text x="1039" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#0B5C06">5 &#183; SUPPORT</text>
-          <text x="1039" y="68" text-anchor="middle" font-size="13.5" fill="#16202E">Score + tier decide</text>
-          <text x="1039" y="88" text-anchor="middle" font-size="13.5" fill="#16202E">what the teacher does</text>
+          <text x="1039" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#0B5C06">5 &#183; REPORT</text>
+          <text x="1039" y="68" text-anchor="middle" font-size="13.5" fill="#16202E">Final score and tier</text>
+          <text x="1039" y="88" text-anchor="middle" font-size="13.5" fill="#16202E">for the whole session</text>
           <text x="1039" y="106" text-anchor="middle" font-size="12" fill="#4A5A6E">sustain &#183; simplify &#183; break</text>
         </g>
       </svg>
@@ -146,85 +146,167 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
   </section>
 
   <!-- STEP 1 -->
-  <section class="bg-panel border-2 border-line">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">1</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">CHOOSE A LEVEL</h2>
+  <section class="bg-panel border border-line rounded-2xl shadow-sm overflow-hidden">
+    <div class="flex items-center gap-3 bg-navy px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">1</span>
+      <h2 class="text-white font-bold text-[15px] tracking-wide">CHOOSE A LEVEL</h2>
     </div>
     <div class="p-4">
       <div id="bands" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4"></div>
       <div class="flex flex-wrap items-center gap-3">
-        <button id="gen-btn" onclick="generate()"
-          class="bg-india text-white font-bold text-[15px] px-6 py-3 hover:bg-[#0F6B06] disabled:opacity-40">
-          GENERATE A QUESTION
+        <button id="start-btn" onclick="startQuiz()"
+          class="bg-india text-white font-bold text-[15px] px-6 py-3 rounded-full shadow-sm hover:bg-[#0F6B06] hover:shadow transition disabled:opacity-40">
+          START 5-QUESTION ASSESSMENT
         </button>
         <span class="text-[13.5px] text-muted border-l-4 border-line pl-3 py-1">
-          Level picks the <strong class="text-ink">question</strong> only &mdash; not an age claim.
+          Level picks the <strong class="text-ink">questions</strong> only &mdash; not an age claim.
         </span>
       </div>
     </div>
   </section>
 
   <!-- STEP 2 -->
-  <section id="sec-answer" class="bg-panel border-2 border-line hidden">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">2</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">ANSWER AS THE STUDENT</h2>
+  <section id="sec-quiz" class="bg-panel border-2 border-line hidden">
+    <div class="flex items-center gap-3 bg-navy px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">2</span>
+      <h2 id="quiz-head" class="text-white font-bold text-[15px] tracking-wide">QUESTION 1 OF 5</h2>
+      <div id="quiz-dots" class="ml-auto flex items-center gap-1.5 pr-4"></div>
     </div>
     <div class="p-4">
-      <div id="question-box" class="bg-wash border-l-[6px] border-navy p-4 mb-4"></div>
-      <div class="flex items-center gap-2 mb-2 text-[13px] font-bold text-muted">
-        <span class="flex-1">PICK ONE RESPONSE</span>
-        <span class="w-24 text-right">TIME TAKEN</span>
+      <div id="question-box" class="bg-wash border-l-[6px] border-navy rounded-r-2xl p-4 mb-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- MCQ -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-2 mb-2 text-[13px] font-bold text-muted">
+            <span class="flex-1">A &middot; PICK A WRITTEN RESPONSE</span>
+            <span class="w-24 text-right">TIME TAKEN</span>
+          </div>
+          <div id="options" class="space-y-2"></div>
+        </div>
+
+        <!-- SPEAK -->
+        <div class="lg:col-span-5 border border-line rounded-2xl overflow-hidden">
+          <div class="bg-wash2 text-navy text-[13px] font-bold px-3 py-2">B &middot; OR SPEAK THE ANSWER</div>
+          <div class="p-3 space-y-3">
+            <div id="sp-status" class="text-[13px]"></div>
+            <div class="flex flex-wrap gap-2">
+              <button id="rec-btn" onclick="toggleRec()" class="bg-alert text-white font-bold text-[13.5px] px-4 py-2 rounded-full hover:opacity-90 transition">● RECORD</button>
+              <label class="border border-line rounded-full px-4 py-2 text-[13.5px] font-semibold cursor-pointer hover:border-navy transition">
+                UPLOAD<input type="file" accept="audio/*" class="hidden" onchange="speakFile(this.files[0])">
+              </label>
+            </div>
+            <div>
+              <p class="text-[12.5px] font-bold text-muted mb-1.5">SAMPLE CLIPS</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="speakSample('hi_answer.wav')" class="border border-line rounded-full px-3 py-1 text-[12.5px] hover:border-navy hover:bg-wash transition">हिंदी</button>
+                <button onclick="speakSample('en_clean.wav')" class="border border-line rounded-full px-3 py-1 text-[12.5px] hover:border-navy hover:bg-wash transition">Fluent EN</button>
+                <button onclick="speakSample('en_fillers.wav')" class="border border-line rounded-full px-3 py-1 text-[12.5px] hover:border-navy hover:bg-wash transition">With fillers</button>
+              </div>
+            </div>
+            <div>
+              <label class="text-[12.5px] font-bold text-muted block mb-1">SECONDS WAITED</label>
+              <input id="sp-wait" type="number" min="0" step="0.5" value="7"
+                     class="border border-line rounded-lg px-3 py-1.5 w-24 font-mono text-[14px]">
+            </div>
+            <div id="sp-result" class="text-[13px] text-muted">Speech is scored live and counts as this question's answer.</div>
+          </div>
+        </div>
       </div>
-      <div id="options" class="space-y-2"></div>
     </div>
   </section>
 
   <!-- STEP 3 -->
   <section id="sec-why" class="bg-panel border-2 border-line hidden">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">3</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">WHY IT DECIDED THAT</h2>
+    <div class="flex items-center gap-3 bg-navy px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">3</span>
+      <h2 class="text-white font-bold text-[15px] tracking-wide">WHY IT DECIDED THAT</h2>
     </div>
-    <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-7">
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-wash border border-line px-3 py-2 mb-3 text-[13px]">
-          <span class="flex items-center gap-2"><span class="w-6 h-3 bg-india inline-block"></span> within range</span>
-          <span class="flex items-center gap-2"><span class="w-6 h-3 bg-alert inline-block"></span> crossed &rarr; set the label</span>
-          <span class="flex items-center gap-2">
-            <svg width="12" height="16"><line x1="6" y1="0" x2="6" y2="16" stroke="#16202E" stroke-width="3"/></svg>
-            threshold
-          </span>
+    <div class="p-4">
+      <div id="running" class="mb-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-wash border border-line rounded-xl px-3 py-2 mb-3 text-[13px]">
+            <span class="flex items-center gap-2"><span class="w-6 h-3 bg-india inline-block"></span> within range</span>
+            <span class="flex items-center gap-2"><span class="w-6 h-3 bg-alert inline-block"></span> crossed &rarr; set the label</span>
+            <span class="flex items-center gap-2">
+              <svg width="12" height="16"><line x1="6" y1="0" x2="6" y2="16" stroke="#16202E" stroke-width="3"/></svg>
+              threshold
+            </span>
+          </div>
+          <div id="bars"></div>
         </div>
-        <div id="bars"></div>
-      </div>
-      <div class="lg:col-span-5 space-y-3">
-        <div id="verdict"></div>
-        <div id="mismatch"></div>
-        <div id="teacher"></div>
+        <div class="lg:col-span-5 space-y-3">
+          <div id="verdict"></div>
+          <div id="mismatch"></div>
+          <div id="teacher"></div>
+          <button id="next-btn" onclick="nextQuestion()"
+            class="w-full bg-navy text-white font-bold text-[15px] px-5 py-3 rounded-full shadow-sm hover:bg-navyDark transition">
+            NEXT QUESTION →
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- STEP 4 -->
+  <section id="sec-report" class="bg-panel border-2 border-line hidden">
+    <div class="flex items-center gap-3 bg-india px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">4</span>
+      <h2 class="text-white font-bold text-[15px] tracking-wide">STUDENT REPORT &middot; FIVE QUESTIONS</h2>
+    </div>
+    <div class="p-4 space-y-4">
+      <div id="report-summary" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 border border-line rounded-2xl bg-wash p-3">
+          <p class="text-[13px] font-bold text-muted mb-1">ATTENTION SCORE ACROSS THE SESSION</p>
+          <div id="report-chart"></div>
+        </div>
+        <div class="lg:col-span-5 space-y-3">
+          <div id="report-verdict"></div>
+          <div id="report-action"></div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-[14px] border border-line rounded-xl overflow-hidden min-w-[620px]">
+          <thead>
+            <tr class="bg-navy text-white text-[12.5px]">
+              <th class="py-2 px-2 text-left font-bold">#</th>
+              <th class="py-2 px-2 text-left font-bold">QUESTION</th>
+              <th class="py-2 px-2 text-left font-bold">ANSWERED</th>
+              <th class="py-2 px-2 text-left font-bold">STATE</th>
+              <th class="py-2 px-2 text-right font-bold">REWARD</th>
+              <th class="py-2 px-2 text-right font-bold">SCORE</th>
+            </tr>
+          </thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
+      <div id="report-note" class="border-l-[6px] border-saffron bg-[#FFF4E0] rounded-r-2xl p-3 text-[14px]"></div>
+      <button onclick="restart()" class="bg-india text-white font-bold text-[15px] px-6 py-3 rounded-full shadow-sm hover:bg-[#0F6B06] transition">
+        RUN ANOTHER ASSESSMENT
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
   <section id="sec-sweep" class="bg-panel border-2 border-line hidden">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">4</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">DOES IT NOTICE FILLER WORDS?</h2>
+    <div class="flex items-center gap-3 bg-navy px-4 py-3">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-saffron text-navyDark font-extrabold text-[15px] inline-flex items-center justify-center">5</span>
+      <h2 class="text-white font-bold text-[15px] tracking-wide">DOES IT NOTICE FILLER WORDS?</h2>
     </div>
     <div class="p-4">
       <p class="text-[14.5px] mb-4">
-        The same answer, with <strong>&ldquo;um&rdquo; &ldquo;uh&rdquo; &ldquo;like&rdquo;</strong> added one at a time.
+        The last written answer, with <strong>&ldquo;um&rdquo; &ldquo;uh&rdquo; &ldquo;like&rdquo;</strong> added one at a time.
         Everything else held constant.
       </p>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-7 border border-line bg-wash p-3">
+        <div class="lg:col-span-7 border border-line rounded-2xl bg-wash p-3">
           <p class="text-[13px] font-bold text-muted mb-1">ENGAGEMENT AS FILLERS ARE ADDED</p>
           <div id="sweep-chart"></div>
         </div>
         <div class="lg:col-span-5">
-          <table class="w-full text-[14px] border border-line">
+          <table class="w-full text-[14px] border border-line rounded-xl overflow-hidden">
             <thead>
               <tr class="bg-navy text-white text-[12.5px]">
                 <th class="py-2 px-2 text-left font-bold">FILLERS</th>
@@ -236,62 +318,7 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
           </table>
         </div>
       </div>
-      <div id="sweep-finding" class="mt-4 border-l-[6px] border-saffron bg-[#FFF4E0] p-3 text-[14.5px]"></div>
-    </div>
-  </section>
-
-  <!-- STEP 5 -->
-  <section class="bg-panel border-2 border-line">
-    <div class="flex items-stretch bg-navy">
-      <div class="bg-saffron text-navyDark font-extrabold text-[17px] px-4 flex items-center">5</div>
-      <h2 class="text-white font-bold text-[15px] tracking-wide px-4 py-2.5">SPEAK THE ANSWER &middot; HINDI OR ENGLISH</h2>
-    </div>
-    <div class="p-4">
-      <div id="sp-status" class="mb-4 text-[14px]"></div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-5 space-y-3">
-          <div>
-            <p class="text-[13px] font-bold text-muted mb-2">USE A SAMPLE CLIP</p>
-            <div class="space-y-2">
-              <button onclick="speakSample('hi_answer.wav','hi')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
-                <span class="bg-india text-white text-[11px] font-bold px-2 py-0.5">हिंदी</span>
-                <span class="text-[14px] flex-1">Hindi answer about plants</span>
-              </button>
-              <button onclick="speakSample('en_clean.wav','en')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
-                <span class="bg-navy text-white text-[11px] font-bold px-2 py-0.5">EN</span>
-                <span class="text-[14px] flex-1">Fluent English answer</span>
-              </button>
-              <button onclick="speakSample('en_fillers.wav','en')" class="sp-btn w-full text-left border-2 border-line bg-panel p-2.5 hover:border-navy flex items-center gap-2">
-                <span class="bg-alert text-white text-[11px] font-bold px-2 py-0.5">UM</span>
-                <span class="text-[14px] flex-1">Same answer, full of fillers</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="border-t border-line pt-3">
-            <p class="text-[13px] font-bold text-muted mb-2">OR USE YOUR OWN VOICE</p>
-            <div class="flex flex-wrap gap-2 items-center">
-              <button id="rec-btn" onclick="toggleRec()" class="bg-alert text-white font-bold text-[14px] px-4 py-2.5 hover:opacity-90">● RECORD</button>
-              <label class="border-2 border-line px-4 py-2.5 text-[14px] font-semibold cursor-pointer hover:border-navy">
-                UPLOAD
-                <input type="file" accept="audio/*" class="hidden" onchange="speakFile(this.files[0])">
-              </label>
-            </div>
-          </div>
-
-          <div class="border-t border-line pt-3">
-            <label class="text-[13px] font-bold text-muted block mb-1">SECONDS WAITED BEFORE ANSWERING</label>
-            <input id="sp-wait" type="number" min="0" step="0.5" value="7"
-                   class="border-2 border-line px-3 py-2 w-32 font-mono text-[15px]">
-            <p class="text-[12.5px] text-muted mt-1.5">Measured by the teacher. Silence inside the clip is added to it.</p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div id="sp-result" class="text-[14px] text-muted">Pick a clip to see the result.</div>
-        </div>
-      </div>
+      <div id="sweep-finding" class="mt-4 border-l-[6px] border-saffron bg-[#FFF4E0] rounded-r-2xl p-3 text-[14.5px]"></div>
     </div>
   </section>
 
@@ -310,14 +337,23 @@ body{background:#EEF2F7;font-family:'Noto Sans',sans-serif;color:#16202E}
 
 <script>
 /* ---------------------------------------------------------------------------
- * Results are not computed in the browser. The classifier depends on a
- * sentence-transformer; approximating it in JavaScript would score a correctly
- * reworded answer as a total topic change and make every number wrong.
- * data/try.json holds real output from the live engine, regenerated by
- * backend/scripts/export_try_data.py in ADHD-behavioral-attention-score.
+ * Per-answer classifications are not computed here. The classifier needs a
+ * sentence-transformer, and approximating it in JavaScript would score a
+ * correctly reworded answer as a total topic change. data/try.json holds real
+ * engine output, regenerated by backend/scripts/export_try_data.py.
+ *
+ * The five-turn chaining IS computed here, because a turn's reward depends on
+ * the state before it and so cannot be precomputed per option. The constants
+ * travel with the data in engine_rules, read straight out of reward_modeler
+ * and bas_tracker, so this arithmetic matches the backend rather than copying
+ * numbers that could drift apart from it.
  * ------------------------------------------------------------------------- */
 
-let DATA = null, band = 'middle', question = null, option = null;
+const QUIZ_LEN = 5;
+
+let DATA = null, RULES = null;
+let band = 'middle';
+let quizQs = [], qIndex = 0, turns = [], question = null, option = null;
 
 const STATE = {
   Focused:    { c:'#138808', bg:'#E6F4E2' },
@@ -325,28 +361,34 @@ const STATE = {
   Impulsive:  { c:'#B22222', bg:'#FBE9E9' }
 };
 const HINT = {
-  topic_shift_score:  'drift from the question',
-  engagement_score:   'overall involvement',
-  latency_score:      'time taken to reply',
-  prematurity_score:  'answered too fast',
-  completeness_score: 'finished the thought',
-  repetition_score:   'repeated words',
-  sentiment:          'tone - not used by rules'
+  topic_shift_score:'drift from the question', engagement_score:'overall involvement',
+  latency_score:'time taken to reply', prematurity_score:'answered too fast',
+  completeness_score:'finished the thought', repetition_score:'repeated words',
+  sentiment:'tone - not used by rules'
+};
+const KIND_LABEL = {
+  on_task:'On task', drifting:'Off topic', rushed:'Rushed',
+  repetitive:'Repetitive', incomplete:'Unfinished', spoken:'Spoken aloud'
 };
 const esc = (s) => String(s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sc  = (s) => (STATE[s] || { c:'#16202E', bg:'#EEF2F7' });
 
 async function init(){
-  const res = await fetch('data/try.json');
+  // revalidate: the file is regenerated whenever the question bank changes,
+  // and a cached copy silently shows the wrong number of options
+  const res = await fetch('data/try.json', { cache: 'no-cache' });
   if(!res.ok){
     document.getElementById('meta-line').innerText = 'data/try.json missing - run export_try_data.py';
-    document.getElementById('gen-btn').disabled = true;
+    document.getElementById('start-btn').disabled = true;
     return;
   }
   DATA = await res.json();
+  RULES = DATA.engine_rules;
   const m = DATA.meta;
-  document.getElementById('meta-line').innerText = m.engine_commit + ' · ' + m.embedding_model + ' · ' + m.generated;
+  document.getElementById('meta-line').innerText =
+    m.engine_commit + ' · ' + m.embedding_model + ' · ' + m.generated;
   renderBands();
+  speechStatus();
 }
 
 function renderBands(){
@@ -354,7 +396,7 @@ function renderBands(){
     const on = b.key === band;
     return `
     <button onclick="pickBand('${b.key}')"
-      class="text-left border-2 p-3 transition ${on ? 'border-navy bg-[#E8EEF7]' : 'border-line bg-panel hover:border-navy/50'}">
+      class="text-left border-2 rounded-2xl p-4 transition ${on ? 'border-navy bg-[#E8EEF7]' : 'border-line bg-panel hover:border-navy/50'}">
       <div class="flex items-center gap-2">
         <span class="w-4 h-4 shrink-0 rounded-full border-[5px] ${on ? 'border-navy' : 'border-line'} bg-white"></span>
         <span class="font-bold text-[16px]">${esc(b.label)}</span>
@@ -365,40 +407,76 @@ function renderBands(){
   }).join('');
 }
 
-function pickBand(k){ band = k; renderBands(); generate(); }
+function pickBand(k){ band = k; renderBands(); }
 
-function generate(){
-  const pool  = DATA.questions.filter((q) => q.band === band);
-  const fresh = pool.filter((q) => !question || q.prompt !== question.prompt);
-  const use   = fresh.length ? fresh : pool;
-  question = use[Math.floor(Math.random() * use.length)];
+/* ── quiz ──────────────────────────────────────────────────────────────── */
+
+function startQuiz(){
+  // Draw five questions. The bank holds three per level, so the rest are
+  // topped up from the other levels rather than repeating the same three.
+  const own = DATA.questions.filter((q) => q.band === band);
+  const rest = DATA.questions.filter((q) => q.band !== band);
+  quizQs = shuffle(own.slice()).concat(shuffle(rest)).slice(0, QUIZ_LEN);
+
+  qIndex = 0; turns = [];
+  document.getElementById('sec-report').classList.add('hidden');
+  document.getElementById('sec-sweep').classList.add('hidden');
+  showQuestion();
+  document.getElementById('sec-quiz').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function restart(){
+  document.getElementById('sec-quiz').classList.add('hidden');
+  document.getElementById('sec-why').classList.add('hidden');
+  document.getElementById('sec-report').classList.add('hidden');
+  document.getElementById('sec-sweep').classList.add('hidden');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function dots(){
+  document.getElementById('quiz-dots').innerHTML = quizQs.map((q, i) => {
+    const t = turns[i];
+    const bg = t ? sc(t.state).c : (i === qIndex ? '#FF9933' : 'rgba(255,255,255,.35)');
+    return `<span class="w-3.5 h-3.5 rounded-full inline-block" style="background:${bg}"></span>`;
+  }).join('');
+}
+
+function showQuestion(){
+  question = quizQs[qIndex];
   option = null;
-  document.getElementById('gen-btn').innerText = 'GENERATE ANOTHER QUESTION';
+  document.getElementById('quiz-head').innerText = `QUESTION ${qIndex + 1} OF ${QUIZ_LEN}`;
   document.getElementById('sec-why').classList.add('hidden');
   document.getElementById('sec-sweep').classList.add('hidden');
+  document.getElementById('sp-result').innerHTML =
+    "<span class=\"text-muted\">Speech is scored live and counts as this answer.</span>";
+  dots();
 
   const b = DATA.bands.find((x) => x.key === question.band);
   document.getElementById('question-box').innerHTML = `
     <div class="flex flex-wrap items-center gap-2 mb-2 text-[12.5px] font-bold">
-      <span class="bg-navy text-white px-2 py-0.5">${esc(b.label)}</span>
-      <span class="bg-wash2 text-navy px-2 py-0.5">${esc(question.subject)}</span>
-      <span class="bg-saffron text-navyDark px-2 py-0.5">BLOOM: ${esc(question.bloom).toUpperCase()}</span>
+      <span class="bg-navy text-white px-2.5 py-0.5 rounded-full">${esc(b.label)}</span>
+      <span class="bg-wash2 text-navy px-2.5 py-0.5 rounded-full">${esc(question.subject)}</span>
+      <span class="bg-saffron text-navyDark px-2.5 py-0.5 rounded-full">BLOOM: ${esc(question.bloom).toUpperCase()}</span>
     </div>
     <p class="text-[20px] font-semibold leading-snug">${esc(question.prompt)}</p>`;
 
-  const opts = question.options.map((o, i) => ({ o, i }));
-  for(let i = opts.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]];
-  }
+  const opts = shuffle(question.options.map((o, i) => ({ o, i })));
   document.getElementById('options').innerHTML = opts.map(({o, i}, pos) => `
     <button onclick="choose(${i})" data-opt="${i}"
-      class="opt w-full text-left border-2 border-line bg-panel p-3 hover:border-navy flex items-start gap-3">
-      <span class="w-7 h-7 shrink-0 bg-wash2 text-navy font-bold inline-flex items-center justify-center">${String.fromCharCode(65+pos)}</span>
-      <span class="text-[15.5px] flex-1 leading-snug">${esc(o.text)}</span>
-      <span class="font-mono text-[14px] font-bold text-navy w-20 text-right shrink-0">${o.latency.toFixed(1)}s</span>
+      class="opt w-full text-left border border-line rounded-xl bg-panel p-3 hover:border-navy hover:shadow-sm transition flex items-start gap-3">
+      <span class="w-7 h-7 shrink-0 rounded-full bg-wash2 text-navy font-bold inline-flex items-center justify-center">${String.fromCharCode(65+pos)}</span>
+      <span class="text-[15px] flex-1 leading-snug">${esc(o.text)}</span>
+      <span class="font-mono text-[13.5px] font-bold text-navy w-16 text-right shrink-0">${o.latency.toFixed(1)}s</span>
     </button>`).join('');
 
-  const sec = document.getElementById('sec-answer');
+  const sec = document.getElementById('sec-quiz');
   sec.classList.remove('hidden'); sec.classList.add('fade');
 }
 
@@ -406,17 +484,214 @@ function choose(i){
   option = question.options[i];
   document.querySelectorAll('.opt').forEach((el) => {
     const on = Number(el.dataset.opt) === i;
-    el.className = 'opt w-full text-left border-2 p-3 flex items-start gap-3 '
+    el.className = 'opt w-full text-left border rounded-xl p-3 flex items-start gap-3 transition '
       + (on ? 'border-navy bg-[#E8EEF7]' : 'border-line bg-panel hover:border-navy');
   });
-  renderBars(); renderVerdict(); renderMismatch(); renderTeacher(); renderSweep();
-  document.getElementById('sec-why').classList.remove('hidden');
+  recordTurn({
+    state: option.attention_state, confidence: option.confidence,
+    kind: option.kind, text: option.text,
+    intervention: option.intervention, bars: option.bars,
+  });
+  renderBars(option.bars); renderMismatch(); renderTeacher(option.intervention);
+  renderSweep(option.sweep);
   document.getElementById('sec-sweep').classList.remove('hidden');
+  reveal();
+}
+
+/* The reward for a turn depends on the state before it, which is why this is
+   computed here and not read from the precomputed per-option reward. */
+function recordTurn(t){
+  const prev = turns.length ? turns[turns.length - 1].state : null;
+  const base = (RULES.reward_matrix[prev || 'START'] || {})[t.state] ?? 0;
+  const w = Math.max(RULES.min_confidence, Math.min(1, t.confidence));
+  const reward = Math.round(base * w * 10000) / 10000;
+  const prevBas = turns.length ? turns[turns.length - 1].bas : RULES.bas_initial;
+  const bas = Math.min(RULES.bas_max, Math.max(RULES.bas_min, prevBas + reward));
+
+  turns[qIndex] = Object.assign({}, t, { reward, bas, prev, index: qIndex,
+                                         prompt: question.prompt });
+  dots();
+}
+
+function tierFor(bas){
+  for(const [cut, name] of RULES.tiers){ if(cut === null || bas > cut) return name; }
+  return 'BREAK';
+}
+
+function reveal(){
+  const t = turns[qIndex];
+  const s = sc(t.state);
+  document.getElementById('verdict').innerHTML = `
+    <div class="border rounded-2xl overflow-hidden shadow-sm" style="border-color:${s.c}">
+      <div class="text-white text-[12.5px] font-bold px-3 py-1" style="background:${s.c}">THIS ANSWER</div>
+      <div class="p-4 text-center" style="background:${s.bg}">
+        <p class="text-[32px] font-extrabold leading-none" style="color:${s.c}">${esc(t.state)}</p>
+        <div class="h-2.5 bg-white border border-line rounded-full overflow-hidden mt-3 mb-1">
+          <div style="width:${t.confidence*100}%;background:${s.c}" class="h-full"></div>
+        </div>
+        <p class="text-[13px] font-bold text-muted">${Math.round(t.confidence*100)}% CONFIDENCE</p>
+      </div>
+      <div class="grid grid-cols-2 border-t-2" style="border-color:${s.c}">
+        <div class="p-2.5 text-center border-r border-line">
+          <div class="font-mono text-[20px] font-bold">${t.reward > 0 ? '+' : ''}${t.reward}</div>
+          <div class="text-[12px] font-bold text-muted">REWARD</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="font-mono text-[20px] font-bold text-navy">${t.bas.toFixed(1)}</div>
+          <div class="text-[12px] font-bold text-muted">SCORE NOW</div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('running').innerHTML = runningStrip();
+  document.getElementById('next-btn').innerText =
+    (qIndex + 1 >= QUIZ_LEN) ? 'SEE STUDENT REPORT →' : 'NEXT QUESTION →';
+  document.getElementById('sec-why').classList.remove('hidden');
   document.getElementById('sec-why').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-function renderBars(){
-  document.getElementById('bars').innerHTML = option.bars.map((b) => {
+function runningStrip(){
+  const cells = [];
+  for(let i = 0; i < QUIZ_LEN; i++){
+    const t = turns[i];
+    if(t){
+      const c = sc(t.state).c;
+      cells.push(`<div class="flex-1 border rounded-xl p-2 text-center" style="border-color:${c}">
+        <div class="font-mono text-[17px] font-bold" style="color:${c}">${t.bas.toFixed(1)}</div>
+        <div class="text-[11px] font-bold text-muted">Q${i+1} · ${esc(t.state.toUpperCase())}</div></div>`);
+    } else {
+      cells.push(`<div class="flex-1 border border-line rounded-xl p-2 text-center bg-wash">
+        <div class="font-mono text-[17px] font-bold text-line">—</div>
+        <div class="text-[11.5px] font-bold text-muted">Q${i+1}</div></div>`);
+    }
+  }
+  return `<p class="text-[13px] font-bold text-muted mb-2">RUNNING SCORE &middot; starts at ${RULES.bas_initial}</p>
+          <div class="flex gap-2">${cells.join('')}</div>`;
+}
+
+function nextQuestion(){
+  if(qIndex + 1 >= QUIZ_LEN){ showReport(); return; }
+  qIndex += 1;
+  showQuestion();
+  document.getElementById('sec-quiz').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ── report ────────────────────────────────────────────────────────────── */
+
+function showReport(){
+  const done = turns.filter(Boolean);
+  const rewards = done.map((t) => t.reward);
+  const mean = rewards.reduce((a,b)=>a+b, 0) / (rewards.length || 1);
+  // population standard deviation, matching numpy's default in bas_tracker
+  const iiv = Math.sqrt(rewards.reduce((a,b)=>a + (b-mean)**2, 0) / (rewards.length || 1));
+  const finalBas = done.length ? done[done.length-1].bas : RULES.bas_initial;
+  const meanBas = done.reduce((a,t)=>a+t.bas, 0) / (done.length || 1);
+  const tier = tierFor(finalBas);
+
+  const counts = { Focused:0, Distracted:0, Impulsive:0 };
+  done.forEach((t) => { counts[t.state] = (counts[t.state] || 0) + 1; });
+  const ranked = Object.keys(counts).sort((a,b) => counts[b]-counts[a]);
+  // Five answers tie often. Naming a winner on a 2-2-1 split would read as a
+  // finding the data does not support, so a tie is reported as a tie.
+  const tied = counts[ranked[0]] === counts[ranked[1]];
+  const dominant = tied ? 'Mixed' : ranked[0];
+  const s = sc(dominant);
+
+  const tile = (v, label, color) => `
+    <div class="border border-line rounded-2xl p-3 text-center bg-white shadow-sm">
+      <div class="font-mono text-[24px] font-bold" style="color:${color||'#09306B'}">${v}</div>
+      <div class="text-[12px] font-bold text-muted mt-0.5">${label}</div>
+    </div>`;
+  document.getElementById('report-summary').innerHTML =
+      tile(finalBas.toFixed(1), 'FINAL SCORE', s.c)
+    + tile(meanBas.toFixed(1), 'MEAN SCORE')
+    + tile(iiv.toFixed(2), 'VARIABILITY (IIV)')
+    + tile(`${counts.Focused}/${counts.Distracted}/${counts.Impulsive}`,
+           'FOCUSED / DISTRACTED / IMPULSIVE');
+
+  document.getElementById('report-chart').innerHTML = basChart(done);
+
+  document.getElementById('report-verdict').innerHTML = `
+    <div class="border rounded-2xl overflow-hidden shadow-sm" style="border-color:${s.c}">
+      <div class="text-white text-[12.5px] font-bold px-3 py-1" style="background:${s.c}">OVERALL PATTERN</div>
+      <div class="p-4 text-center" style="background:${s.bg}">
+        <p class="text-[30px] font-extrabold leading-none" style="color:${s.c}">${esc(dominant)}</p>
+        <p class="text-[13.5px] text-muted mt-2">${tied
+          ? 'no single state leads &mdash; ' + ranked.filter((k)=>counts[k]).map((k)=>counts[k]+' '+k.toLowerCase()).join(', ')
+          : 'in ' + counts[dominant] + ' of ' + done.length + ' answers'}</p>
+      </div>
+      <div class="p-3 text-center border-t-2" style="border-color:${s.c}">
+        <div class="font-mono text-[22px] font-bold text-navy">${esc(tier)}</div>
+        <div class="text-[12px] font-bold text-muted">SUPPORT TIER AT THE END</div>
+      </div>
+    </div>`;
+
+  const last = done[done.length-1];
+  document.getElementById('report-action').innerHTML = `
+    <div class="border border-line rounded-2xl overflow-hidden">
+      <div class="bg-wash2 text-navy text-[12.5px] font-bold px-3 py-1">SUGGESTED NEXT STEP</div>
+      <p class="p-3 text-[14.5px] leading-snug">${esc(last ? last.intervention : '')}</p>
+    </div>`;
+
+  document.getElementById('report-rows').innerHTML = done.map((t, i) => {
+    const c = sc(t.state).c;
+    return `<tr class="${i % 2 ? 'bg-wash' : 'bg-white'}">
+      <td class="py-1.5 px-2 font-mono font-bold">${i+1}</td>
+      <td class="py-1.5 px-2">${esc(t.prompt.slice(0, 42))}${t.prompt.length > 42 ? '…' : ''}</td>
+      <td class="py-1.5 px-2">${esc(KIND_LABEL[t.kind] || t.kind)}</td>
+      <td class="py-1.5 px-2"><span class="text-[12.5px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background:${c}">${esc(t.state)}</span></td>
+      <td class="py-1.5 px-2 text-right font-mono ${t.reward < 0 ? 'text-alert' : 'text-india'}">${t.reward > 0 ? '+' : ''}${t.reward}</td>
+      <td class="py-1.5 px-2 text-right font-mono font-bold">${t.bas.toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('report-note').innerHTML =
+    `<strong>READ THIS AS:</strong> a score of ${finalBas.toFixed(1)} after ${done.length} answers, `
+    + (tied ? `no single state leading, variability ${iiv.toFixed(2)}. `
+            : `most often <strong>${esc(dominant)}</strong>, variability ${iiv.toFixed(2)}. `)
+    + `The score is a running total of rewards, not a test mark and not a diagnosis. `
+    + `Five answers is far too few to describe a child; this demonstrates the mechanism.`;
+
+  document.getElementById('sec-report').classList.remove('hidden');
+  document.getElementById('sec-report').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function basChart(done){
+  const W = 560, H = 230, P = { l:44, r:14, t:14, b:40 };
+  const n = Math.max(1, done.length);
+  const X = (i) => P.l + (n === 1 ? (W-P.l-P.r)/2 : i * (W-P.l-P.r) / (n-1));
+  const Y = (v) => P.t + (1 - v/100) * (H-P.t-P.b);
+
+  // tier bands, so the score is read against what it would trigger
+  const bands = [[75,100,'#E6F4E2'], [50,75,'#E8EEF7'], [25,50,'#FFF4E0'], [0,25,'#FBE9E9']];
+  let g = bands.map(([lo,hi,col]) =>
+    `<rect x="${P.l}" y="${Y(hi)}" width="${W-P.l-P.r}" height="${Y(lo)-Y(hi)}" fill="${col}"/>`).join('');
+  [0,25,50,75,100].forEach((v) => {
+    g += `<line x1="${P.l}" y1="${Y(v)}" x2="${W-P.r}" y2="${Y(v)}" stroke="#C2CDDB" stroke-width="1"/>`
+      +  `<text x="${P.l-7}" y="${Y(v)+4}" text-anchor="end" font-size="11.5" font-family="Roboto Mono" fill="#4A5A6E">${v}</text>`;
+  });
+  g += `<line x1="${P.l}" y1="${Y(RULES.bas_initial)}" x2="${W-P.r}" y2="${Y(RULES.bas_initial)}" stroke="#09306B" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+
+  const pts = done.map((t, i) => `${X(i)},${Y(t.bas)}`).join(' ');
+  let dots = '';
+  done.forEach((t, i) => {
+    dots += `<circle cx="${X(i)}" cy="${Y(t.bas)}" r="6" fill="${sc(t.state).c}" stroke="#fff" stroke-width="2"/>`
+         +  `<text x="${X(i)}" y="${H-20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16202E">Q${i+1}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="w-full" xmlns="http://www.w3.org/2000/svg">
+    ${g}
+    <polyline points="${pts}" fill="none" stroke="#09306B" stroke-width="3"/>
+    ${dots}
+    <text x="${(W+P.l)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="#4A5A6E">start 50 (dashed) · bands show the support tier</text>
+  </svg>`;
+}
+
+/* ── per-answer explanation ────────────────────────────────────────────── */
+
+function renderBars(bars){
+  if(!bars){ document.getElementById('bars').innerHTML =
+    '<p class="text-[14px] text-muted">Feature breakdown is available for written options.</p>'; return; }
+  document.getElementById('bars').innerHTML = bars.map((b) => {
     const signed = b.key === 'sentiment';
     const pos   = signed ? (b.value + 1) / 2 : Math.max(0, Math.min(1, b.value));
     const color = b.crossed ? '#B22222' : (signed ? '#8FA3BC' : '#138808');
@@ -426,8 +701,8 @@ function renderBars(){
           <span class="text-[15.5px] font-bold ${b.crossed ? 'text-alert' : 'text-ink'}">${esc(b.label)}</span>
           <span class="font-mono text-[17px] font-bold" style="color:${color}">${b.value.toFixed(signed ? 2 : 3)}</span>
         </div>
-        <div class="relative h-4 bg-wash2 my-1.5 border border-line">
-          <div class="barfill absolute inset-y-0 left-0" style="width:${pos*100}%;background:${color}"></div>
+        <div class="relative h-4 bg-wash2 my-1.5 border border-line rounded-full overflow-hidden">
+          <div class="barfill absolute inset-y-0 left-0 rounded-full" style="width:${pos*100}%;background:${color}"></div>
           ${b.threshold !== null ? `<div class="absolute -top-1 -bottom-1 w-[3px] bg-ink" style="left:${b.threshold*100}%"></div>` : ''}
         </div>
         <div class="flex items-baseline justify-between gap-3 text-[13px]">
@@ -438,52 +713,35 @@ function renderBars(){
   }).join('');
 }
 
-function renderVerdict(){
-  const s = sc(option.attention_state);
-  document.getElementById('verdict').innerHTML = `
-    <div class="border-2" style="border-color:${s.c}">
-      <div class="text-white text-[12.5px] font-bold px-3 py-1" style="background:${s.c}">CLASSIFIED AS</div>
-      <div class="p-4 text-center" style="background:${s.bg}">
-        <p class="text-[34px] font-extrabold leading-none" style="color:${s.c}">${esc(option.attention_state)}</p>
-        <div class="h-2.5 bg-white border border-line mt-3 mb-1">
-          <div style="width:${option.confidence*100}%;background:${s.c}" class="h-full"></div>
-        </div>
-        <p class="text-[13px] font-bold text-muted">${Math.round(option.confidence*100)}% CONFIDENCE</p>
-      </div>
-      <div class="grid grid-cols-2 border-t-2" style="border-color:${s.c}">
-        <div class="p-2.5 text-center border-r border-line">
-          <div class="font-mono text-[20px] font-bold">${option.reward > 0 ? '+' : ''}${option.reward}</div>
-          <div class="text-[12px] font-bold text-muted">REWARD</div>
-        </div>
-        <div class="p-2.5 text-center">
-          <div class="font-mono text-[20px] font-bold text-navy">${esc(option.tier)}</div>
-          <div class="text-[12px] font-bold text-muted">SUPPORT TIER</div>
-        </div>
-      </div>
-    </div>`;
-}
-
-/* What each option was written to represent. When the classifier disagrees the
-   page says so: a demo that hides its own misses is worth less than one that
-   can point at them and explain the mechanism. */
-const EXPECTED = { on_task:'Focused', drifting:'Distracted', rushed:'Impulsive' };
+/* What each written option was written to represent. When the classifier
+   disagrees the page says so: a demo that hides its own misses is worth less
+   than one that can point at them and explain the mechanism. */
+/* 'repetitive' is deliberately absent. The repetition rule fires above 0.5,
+   but the score is repeats divided by length, so a realistic sentence dilutes
+   it to 0.08-0.43 however often words recur. No honest expected label exists
+   for those answers, so the page asserts none. */
+const EXPECTED = {
+  on_task:'Focused', drifting:'Distracted', rushed:'Impulsive',
+  incomplete:'Impulsive'
+};
 
 function renderMismatch(){
   const box = document.getElementById('mismatch');
+  if(!option){ box.innerHTML = ''; return; }
   const want = EXPECTED[option.kind];
   if(!want || want === option.attention_state){ box.innerHTML = ''; return; }
 
-  const shift   = option.bars.find((b) => b.key === 'topic_shift_score');
+  const shift = option.bars.find((b) => b.key === 'topic_shift_score');
   const crossed = option.bars.filter((b) => b.crossed);
   const why = (option.kind === 'drifting' && shift && !shift.crossed)
     ? `Reply opens on topic, so drift (${shift.value.toFixed(3)}) stays under ${shift.threshold}.`
-    : 'No feature crossed its threshold.';
+    : (crossed.length ? '' : 'No feature crossed its threshold.');
   const out = crossed.length
     ? `${crossed.map((b) => b.label).join(' + ')} crossed, but ${crossed.length > 1 ? 'were' : 'was'} outvoted.`
     : '';
 
   box.innerHTML = `
-    <div class="border-2 border-alert">
+    <div class="border border-alert rounded-2xl overflow-hidden">
       <div class="bg-alert text-white text-[12.5px] font-bold px-3 py-1">THE MODEL MISSED THIS ONE</div>
       <div class="p-3 bg-[#FBE9E9]">
         <div class="flex items-center justify-center gap-3 mb-2 text-[15px] font-bold">
@@ -496,33 +754,30 @@ function renderMismatch(){
     </div>`;
 }
 
-function renderTeacher(){
+function renderTeacher(text){
   document.getElementById('teacher').innerHTML = `
-    <div class="border-2 border-line">
+    <div class="border border-line rounded-2xl overflow-hidden">
       <div class="bg-wash2 text-navy text-[12.5px] font-bold px-3 py-1">WHAT THE TEACHER SEES</div>
-      <p class="p-3 text-[14.5px] leading-snug">${esc(option.intervention)}</p>
+      <p class="p-3 text-[14.5px] leading-snug">${esc(text || '')}</p>
     </div>`;
 }
 
-function renderSweep(){
-  const steps = option.sweep;
-
+function renderSweep(steps){
+  if(!steps) return;
   document.getElementById('sweep-body').innerHTML = steps.map((s, i) => {
     const c = sc(s.attention_state);
     return `<tr class="${i % 2 ? 'bg-wash' : 'bg-white'}">
       <td class="py-1.5 px-2 font-mono font-bold">${s.n_fillers}</td>
-      <td class="py-1.5 px-2"><span class="text-[12.5px] font-bold px-2 py-0.5 text-white" style="background:${c.c}">${esc(s.attention_state)}</span></td>
+      <td class="py-1.5 px-2"><span class="text-[12.5px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background:${c.c}">${esc(s.attention_state)}</span></td>
       <td class="py-1.5 px-2 text-right font-mono">${s.engagement_score.toFixed(3)}</td>
     </tr>`;
   }).join('');
-
   document.getElementById('sweep-chart').innerHTML = sweepChart(steps);
 
-  const first = steps[0], last = steps[steps.length - 1];
+  const first = steps[0], last = steps[steps.length-1];
   const changed = steps.find((s) => s.attention_state !== first.attention_state);
   const d = last.engagement_score - first.engagement_score;
-  const dir = Math.abs(d) < 0.005
-    ? 'did not move'
+  const dir = Math.abs(d) < 0.005 ? 'did not move'
     : (d > 0 ? 'ROSE' : 'FELL') + ' ' + first.engagement_score.toFixed(3) + ' → ' + last.engagement_score.toFixed(3);
   document.getElementById('sweep-finding').innerHTML =
     '<strong>FINDING:</strong> label ' +
@@ -542,7 +797,6 @@ function sweepChart(steps){
   lo = Math.max(0, lo - pad); hi = Math.min(1, hi + pad);
   const X = (i) => P.l + i * (W - P.l - P.r) / (n - 1);
   const Y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
-
   let grid = '';
   for(let k = 0; k <= 3; k++){
     const v = lo + (hi - lo) * k / 3, y = Y(v);
@@ -556,20 +810,14 @@ function sweepChart(steps){
          +  `<text x="${X(i)}" y="${H-26}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16202E">${s.n_fillers}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" class="w-full" xmlns="http://www.w3.org/2000/svg">
-    ${grid}
-    <polyline points="${pts}" fill="none" stroke="#09306B" stroke-width="3"/>
-    ${dots}
+    ${grid}<polyline points="${pts}" fill="none" stroke="#09306B" stroke-width="3"/>${dots}
     <text x="${(W+P.l)/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="#4A5A6E">number of filler words added</text>
   </svg>`;
 }
 
-/* ── Speech panel ────────────────────────────────────────────────────────────
- * Calls the FastAPI backend, which holds the Sarvam key. A static page cannot
- * hold a secret, so nothing here works without that backend running. Override
- * the address with ?api=https://your-backend when it is deployed.
- * ------------------------------------------------------------------------- */
-const API = new URLSearchParams(location.search).get('api')
-          || 'http://localhost:8000';
+/* ── speech ────────────────────────────────────────────────────────────── */
+
+const API = new URLSearchParams(location.search).get('api') || 'http://localhost:8000';
 let mediaRec = null, chunks = [];
 
 async function speechStatus(){
@@ -577,34 +825,28 @@ async function speechStatus(){
   try {
     const r = await fetch(API + '/api/speech/status', { signal: AbortSignal.timeout(4000) });
     const d = await r.json();
-    if(d.configured){
-      box.innerHTML = `<span class="bg-india text-white font-bold px-2.5 py-1 text-[12.5px]">READY</span>
-        <span class="ml-2">Backend connected &middot; <strong>${esc(d.model)}</strong> &middot; clips up to ${d.max_seconds}s</span>`;
-    } else {
-      box.innerHTML = `<span class="bg-warn text-white font-bold px-2.5 py-1 text-[12.5px]">NO KEY</span>
-        <span class="ml-2">${esc(d.note)}</span>`;
-    }
+    box.innerHTML = d.configured
+      ? `<span class="bg-india text-white font-bold px-2.5 py-0.5 rounded-full text-[12px]">READY</span>
+         <span class="ml-1.5">${esc(d.model)} &middot; up to ${d.max_seconds}s</span>`
+      : `<span class="bg-warn text-white font-bold px-2.5 py-0.5 rounded-full text-[12px]">NO KEY</span>
+         <span class="ml-1.5">${esc(d.note)}</span>`;
   } catch(e) {
-    box.innerHTML = `<span class="bg-warn text-white font-bold px-2.5 py-1 text-[12.5px]">BACKEND OFFLINE</span>
-      <span class="ml-2">Start the API, or append <code class="font-mono">?api=&lt;url&gt;</code> to this page.</span>`;
+    box.innerHTML = `<span class="bg-warn text-white font-bold px-2.5 py-0.5 rounded-full text-[12px]">OFFLINE</span>
+      <span class="ml-1.5">Backend not reachable. Written options still work.</span>`;
   }
 }
 
 function speakSample(name){
-  fetch('audio/' + name)
-    .then((r) => r.blob())
+  fetch('audio/' + name).then((r) => r.blob())
     .then((b) => sendAudio(new File([b], name, { type:'audio/wav' })))
     .catch(() => spError('Could not load the sample clip.'));
 }
-
 function speakFile(f){ if(f) sendAudio(f); }
 
 async function toggleRec(){
   const btn = document.getElementById('rec-btn');
   if(mediaRec && mediaRec.state === 'recording'){
-    mediaRec.stop();
-    btn.textContent = '● RECORD'; btn.classList.remove('animate-pulse');
-    return;
+    mediaRec.stop(); btn.textContent = '● RECORD'; btn.classList.remove('animate-pulse'); return;
   }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
@@ -624,18 +866,18 @@ async function toggleRec(){
 
 function spError(msg){
   document.getElementById('sp-result').innerHTML =
-    `<div class="border-2 border-alert"><div class="bg-alert text-white text-[12.5px] font-bold px-3 py-1">ERROR</div>
-     <p class="p-3 text-[14px]">${esc(msg)}</p></div>`;
+    `<div class="border border-alert rounded-2xl overflow-hidden"><div class="bg-alert text-white text-[12px] font-bold px-2 py-0.5">ERROR</div>
+     <p class="p-2 text-[13px]">${esc(msg)}</p></div>`;
 }
 
 async function sendAudio(file){
-  const prompt = question ? question.prompt : 'Explain what happens during photosynthesis.';
+  if(!question){ spError('Start the assessment first.'); return; }
   document.getElementById('sp-result').innerHTML =
-    '<p class="text-[14px] text-muted">Transcribing and scoring…</p>';
+    '<p class="text-[13px] text-muted">Transcribing and scoring…</p>';
 
   const fd = new FormData();
   fd.append('audio', file);
-  fd.append('teacher_prompt', prompt);
+  fd.append('teacher_prompt', question.prompt);
   fd.append('wait_seconds', document.getElementById('sp-wait').value || '0');
 
   let d;
@@ -644,56 +886,57 @@ async function sendAudio(file){
     d = await r.json();
     if(!r.ok){ spError(d.detail || ('HTTP ' + r.status)); return; }
   } catch(e){ spError('Could not reach the backend: ' + e.message); return; }
+  if(!d.attention_state){ spError('No speech recognised in that clip.'); return; }
 
   const st = sc(d.attention_state);
-  const tile = (v, label, strong) => `
-    <div class="border border-line p-2 text-center bg-white">
-      <div class="font-mono text-[19px] font-bold ${strong ? 'text-alert' : 'text-navy'}">${v}</div>
-      <div class="text-[11.5px] font-bold text-muted">${label}</div>
-    </div>`;
-
   document.getElementById('sp-result').innerHTML = `
-    <div class="border-2 border-line">
-      <div class="bg-navy text-white text-[12.5px] font-bold px-3 py-1 flex justify-between">
-        <span>WHAT THE SYSTEM HEARD</span>
-        <span class="font-mono">${esc(d.language_code || '?')}</span>
+    <div class="border rounded-2xl overflow-hidden shadow-sm" style="border-color:${st.c}">
+      <div class="text-white text-[12px] font-bold px-2 py-0.5 flex justify-between" style="background:${st.c}">
+        <span>HEARD</span><span class="font-mono">${esc(d.language_code || '?')}</span>
       </div>
-      <div class="p-3 space-y-2 bg-wash">
-        <p class="text-[15px]">${esc(d.transcript_verbatim)}</p>
-        <p class="text-[14px] text-muted border-t border-line pt-2">
-          <strong class="text-ink">English:</strong> ${esc(d.transcript_english)}</p>
+      <div class="p-2 bg-wash space-y-1">
+        <p class="text-[13.5px]">${esc(d.transcript_verbatim)}</p>
+        <p class="text-[13px] text-muted border-t border-line pt-1"><strong class="text-ink">EN:</strong> ${esc(d.transcript_english)}</p>
       </div>
-    </div>
-
-    <div class="grid grid-cols-4 gap-2 mt-3">
-      ${tile(d.disfluency_score.toFixed(3), 'DISFLUENCY', d.disfluency_score > 0.05)}
-      ${tile(d.timing.pause_ratio.toFixed(3), 'PAUSE RATIO', d.timing.pause_ratio > 0.15)}
-      ${tile(d.timing.words_per_second.toFixed(2), 'WORDS / SEC', false)}
-      ${tile(d.response_latency != null ? d.response_latency.toFixed(1) + 's' : '—', 'LATENCY USED', false)}
-    </div>
-
-    ${d.attention_state ? `
-    <div class="border-2 mt-3" style="border-color:${st.c}">
-      <div class="text-white text-[12.5px] font-bold px-3 py-1" style="background:${st.c}">CLASSIFIED AS</div>
-      <div class="p-3 flex items-center justify-between gap-4" style="background:${st.bg}">
-        <p class="text-[30px] font-extrabold leading-none" style="color:${st.c}">${esc(d.attention_state)}</p>
-        <div class="text-right">
-          <div class="font-mono text-[16px] font-bold">${Math.round(d.confidence*100)}%</div>
-          <div class="text-[11.5px] font-bold text-muted">CONFIDENCE</div>
-        </div>
-        <div class="text-right">
-          <div class="font-mono text-[16px] font-bold text-navy">${esc(d.tier || '')}</div>
-          <div class="text-[11.5px] font-bold text-muted">TIER</div>
-        </div>
+      <div class="grid grid-cols-3 border-t border-line text-center">
+        <div class="p-1.5 border-r border-line"><div class="font-mono text-[15px] font-bold ${d.disfluency_score > 0.05 ? 'text-alert' : 'text-navy'}">${d.disfluency_score.toFixed(3)}</div><div class="text-[11px] font-bold text-muted">DISFLUENCY</div></div>
+        <div class="p-1.5 border-r border-line"><div class="font-mono text-[15px] font-bold ${d.timing.pause_ratio > 0.15 ? 'text-alert' : 'text-navy'}">${d.timing.pause_ratio.toFixed(3)}</div><div class="text-[11px] font-bold text-muted">PAUSE</div></div>
+        <div class="p-1.5"><div class="font-mono text-[15px] font-bold text-navy">${d.timing.words_per_second.toFixed(2)}</div><div class="text-[11px] font-bold text-muted">WORDS/S</div></div>
       </div>
-    </div>` : ''}
-
-    <div class="border-l-[6px] border-saffron bg-[#FFF4E0] p-3 mt-3 text-[13.5px]">
-      ${esc(d.classifier_note)}
     </div>`;
+
+  // A spoken answer counts as this question's answer, same as a written one.
+  option = null;
+  document.querySelectorAll('.opt').forEach((el) => {
+    el.className = 'opt w-full text-left border border-line rounded-xl bg-panel p-3 flex items-start gap-3 opacity-50';
+  });
+  const bars = d.features ? featuresToBars(d.features) : null;
+  recordTurn({
+    state: d.attention_state, confidence: d.confidence, kind: 'spoken',
+    text: d.transcript_english, intervention: d.intervention, bars,
+  });
+  renderBars(bars); document.getElementById('mismatch').innerHTML = '';
+  renderTeacher(d.intervention);
+  document.getElementById('sec-sweep').classList.add('hidden');
+  reveal();
 }
 
-speechStatus();
+/* The speech endpoint returns raw feature values; the thresholds live in
+   try.json, so the bars are assembled here rather than sent twice. */
+function featuresToBars(f){
+  const order = ['topic_shift_score','engagement_score','latency_score',
+                 'prematurity_score','completeness_score','repetition_score','sentiment'];
+  const LABEL = { topic_shift_score:'Topic shift', engagement_score:'Engagement',
+    latency_score:'Latency', prematurity_score:'Prematurity',
+    completeness_score:'Completeness', repetition_score:'Repetition', sentiment:'Sentiment' };
+  return order.filter((k) => k in f).map((k) => {
+    const th = DATA.thresholds[k] || null;
+    const v = f[k];
+    const crossed = th ? (th.direction === 'above' ? v > th.value : v < th.value) : false;
+    return { key:k, label:LABEL[k], hint:HINT[k], value:v,
+             threshold: th ? th.value : null, rule: th ? th.rule : null, crossed };
+  });
+}
 
 init();
 </script>
