@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAS SimView // Multi-Agent Attention Pipeline</title>
+<title>BAS Simulation // Multi-Agent Attention Pipeline</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: { extend: {
@@ -18,7 +19,7 @@ tailwind.config = {
 }
 </script>
 <style>
-body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c1f1a; }
+body { background:#EEF2F7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c1f1a; }
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:#f0f3ee}
 ::-webkit-scrollbar-thumb{background:#cbd3c6;border-radius:10px}
@@ -27,47 +28,53 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
 .text-underline-highlight::after{content:'';position:absolute;left:0;bottom:2px;width:100%;height:8px;background:#e1f5d6;z-index:-1;border-radius:2px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .animate-fadeIn{animation:fadeIn .3s ease}
+
+.gov{font-family:'Noto Sans',sans-serif}
+.gov-deva{font-family:'Noto Sans Devanagari',sans-serif}
+.tricolour{height:5px;background:linear-gradient(to right,#FF9933 0 33.33%,#FFFFFF 33.33% 66.66%,#138808 66.66% 100%)}
 </style>
 </head>
 <body class="selection:bg-brand-accentGreen selection:text-brand-accentGreenDark min-h-screen flex flex-col antialiased">
 
 <!-- HEADER -->
-<header class="border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
-  <div class="flex items-center gap-4">
-    <svg class="w-8 h-8 text-brand-textDark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4"/>
-      <path d="M50 20 L75 40 L75 70 L50 90 L25 70 L25 40 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="50" cy="50" r="12" fill="#2c5222" opacity="0.15"/>
-      <path d="M50 30 L50 70 M30 50 L70 50" stroke="currentColor" stroke-width="2"/>
-      <circle cx="50" cy="50" r="4" fill="currentColor"/>
-    </svg>
-    <div>
-      <div class="flex items-center gap-2">
-        <span class="text-[10px] font-bold tracking-wider uppercase text-brand-textMuted">Birla Institute of Technology, Mesra</span>
-        <span class="bg-[#eaf1ec] text-[9px] text-brand-accentGreenDark font-bold px-2 py-0.5 rounded-full border border-[#d2e2d5]">JULY 2026</span>
-      </div>
-      <h1 class="text-sm font-bold tracking-tight text-brand-textDark">
-        BAS SimView <span class="text-brand-textMuted font-normal">| Multi-Agent Attention Pipeline</span>
-      </h1>
+<header class="gov">
+  <div class="bg-[#06214A] text-white text-[13px]">
+    <div class="max-w-[1180px] mx-auto px-4 py-1.5 flex justify-between items-center gap-3">
+      <span class="font-semibold">Birla Institute of Technology, Mesra &middot; Department of Computer Science</span>
+      <span class="hidden md:inline text-[#DCE5EF]">B.Tech Research Project &middot; 2026&ndash;2027</span>
     </div>
   </div>
-  <div class="flex items-center gap-4">
-    <span class="text-xs text-brand-textMuted hidden md:inline">Research Author: <strong class="text-brand-textDark font-semibold">Samina Parveen</strong> (BTECH/10007/23)</span>
-    <a href="try.html" class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-bold px-3 py-1.5 rounded-full border border-[#cbdcb5] hover:bg-[#d4efc4] transition">Try It →</a>
-    <a href="dashboard.html" class="bg-brand-textDark text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand-textMuted transition">
-      Real Engine Dashboard →
-    </a>
-    <a href="experimental_rl.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">
-      Experimental RL
-    </a>
-    <a href="validation.html" class="text-xs font-semibold text-brand-textMuted hover:text-brand-textDark underline decoration-dotted">
-      Validation
-    </a>
-    <span class="bg-brand-accentGreen text-brand-accentGreenDark text-xs font-semibold px-3 py-1.5 rounded-full border border-[#cbdcb5] flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-[#2c5222] animate-ping"></span>
-      Deterministic Demo
-    </span>
+  <div class="tricolour"></div>
+
+  <div class="bg-white border-b-2 border-[#C2CDDB]">
+    <div class="max-w-[1180px] mx-auto px-4 py-4 flex items-center gap-4">
+      <svg class="w-14 h-14 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#09306B"/>
+        <circle cx="50" cy="50" r="34" stroke="#FF9933" stroke-width="3"/>
+        <circle cx="50" cy="50" r="9" fill="#FF9933"/>
+        <path d="M50 16 L50 84 M16 50 L84 50" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M26 26 L74 74 M74 26 L26 74" stroke="#FFFFFF" stroke-width="1.5" opacity=".65"/>
+      </svg>
+      <div class="flex-1 min-w-0">
+        <h1 class="text-[26px] md:text-[32px] font-extrabold leading-tight text-[#09306B]">Behavioral Attention Score</h1>
+        <p lang="hi" class="gov-deva text-[15px] md:text-[20px] font-semibold text-[#16202E] leading-tight">व्यवहार आधारित ध्यान स्कोर</p>
+      </div>
+      <div class="hidden lg:block text-right">
+        <div class="inline-block bg-[#138808] text-white text-[13px] font-bold px-3 py-1.5 rounded-full">DETERMINISTIC DEMO</div>
+        <p class="text-[12px] text-[#4A5A6E] mt-1.5">Samina Parveen &middot; BTECH/10007/23</p>
+      </div>
+    </div>
   </div>
+
+  <nav class="bg-[#09306B]">
+    <div class="max-w-[1180px] mx-auto px-4 flex flex-wrap text-[14px] font-semibold">
+      <span class="px-4 py-2.5 bg-[#FF9933] text-[#06214A] font-bold rounded-t-xl">Simulation</span>
+      <a href="dashboard.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Dashboard</a>
+      <a href="validation.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Validation</a>
+      <a href="experimental_rl.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Experimental RL</a>
+      <a href="try.html" class="px-4 py-2.5 text-white/85 hover:bg-[#06214A]">Try It</a>
+    </div>
+  </nav>
 </header>
 
 <main class="flex-1 max-w-7xl w-full mx-auto p-6 md:p-8 space-y-8">
@@ -368,12 +375,15 @@ body { background:#f8faf7; font-family:'Plus Jakarta Sans',sans-serif; color:#1c
 
 </main>
 
-<footer class="border-t border-brand-border bg-white py-6 px-8 text-center text-xs text-brand-textMuted mt-12">
-  <p>Birla Institute of Technology, Mesra © 2026 · B.Tech CSE · Summer Project 2026 / Minor Project 2026 / Major Project 2027.</p>
-  <p class="mt-1 font-mono text-[10px] leading-relaxed">
-    Synthetic demo only — not a diagnostic tool. Source:
-    <a class="underline text-brand-textDark" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">github.com/saminadamn/behavioral-attention-score</a>
-  </p>
+<footer class="gov bg-[#06214A] text-white mt-8">
+  <div class="tricolour"></div>
+  <div class="max-w-[1180px] mx-auto px-4 py-5 text-[13.5px] flex flex-col md:flex-row justify-between gap-2">
+    <p>Birla Institute of Technology, Mesra &middot; B.Tech CSE &middot; Summer Project 2026 / Minor Project 2026 / Major Project 2027</p>
+    <p class="text-[#DCE5EF]">
+      Synthetic demo &mdash; not a diagnostic tool &middot;
+      <a class="underline" href="https://github.com/saminadamn/behavioral-attention-score" target="_blank">Source on GitHub</a>
+    </p>
+  </div>
 </footer>
 
 <script>
